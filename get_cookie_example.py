@@ -4,12 +4,12 @@ import requests
 # setup headers corresponding to browser
 # source: https://stackoverflow.com/questions/31554771/how-can-i-use-cookies-in-python-requests and https://www.geeksforgeeks.org/html/http-headers-user-agent/
 headers = {
-    #"User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47.0) Gecko/20100101 Firefox/47.3"
+    "User-Agent": "Version/10.0 Mobile/14E304 Safari/602.1"
 }
 
 # https://bobbyhadz.com/blog/how-to-use-cookies-in-python-requests
 session = requests.Session()
-r = session.get("https://www.google.com/", headers=headers)
+r = session.get("https://www.urbanoutfitters.com/", headers=headers)
 allcookies = session.cookies
 
 for c in allcookies:
