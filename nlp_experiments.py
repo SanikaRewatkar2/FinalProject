@@ -4,9 +4,11 @@ import nltk
 # nltk.download('all') - hold off on this for now
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
+from nltk.sentiment.vader import SentimentIntensityAnalyzer
 #nltk.download("stopwords")
 #nltk.download("punkt")
 #nltk.download("punkt_tab")
+#nltk.download('vader_lexicon') # grab all the sentiment analysis stuff
 
 # function to extract fulltext of privacy policy from uploaded files
 def get_full_text(filepath):
@@ -54,7 +56,13 @@ def calculate_stopword_proportion(fulltext):
     return stopword_count / word_count # return proportion
 
 # function to conduct sentiment analysis
-
+def sentiment_analysis(fulltext):
+    #fulltext_tokens = full_preprocess_text(fulltext) # get only non-stopword non-punctuation tokens
+    #reconstructed_fulltext = " ".join(fulltext_tokens) # reconstruct cleaned tokens
+    #print(reconstructed_fulltext)
+    # source: https://www.geeksforgeeks.org/nlp/facebook-sentiment-analysis-using-python/
+    my_sentiment_analyzer = SentimentIntensityAnalyzer()
+    return my_sentiment_analyzer.polarity_scores(fulltext) # analyze fulltext
 
 # function to conduct keyword searching
 
@@ -62,3 +70,4 @@ def calculate_stopword_proportion(fulltext):
 if __name__ == "__main__":
     my_fulltext = get_full_text("./privacy_policies/uo_privacy_policy.txt") # just set up to test for testing reasons
     print(f"Proportion of stopwords: {calculate_stopword_proportion(my_fulltext)}")
+    print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
