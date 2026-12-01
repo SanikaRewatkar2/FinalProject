@@ -2,14 +2,63 @@
 # my source is https://www.geeksforgeeks.org/nlp/nltk-tutorial/
 import nltk
 # nltk.download('all') - hold off on this for now
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+#nltk.download("stopwords")
+#nltk.download("punkt")
+#nltk.download("punkt_tab")
 
 # function to extract fulltext of privacy policy from uploaded files
 def get_full_text(filepath):
-    with open(filepath, "r") as f: # open and read file
+    with open(filepath, "r", encoding="utf-8") as f: # open and read file - specify encoding as per https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
         all_lines = f.readlines() # get all lines https://www.w3schools.com/python/ref_file_readlines.asp
         fulltext = "".join(all_lines) # join into array https://dnmtechs.com/pythons-join-method-a-replacement-for-phps-implode/
         fulltext = fulltext.replace("\n", " ") # replace newlines with spaces https://www.w3schools.com/python/ref_string_replace.asp
         return fulltext
 
+# function to preprocess text - remove punctuation, remove stopwords, tokenize, etc
+def full_preprocess_text(fulltext):
+    # tokenize fulltext
+    fulltext_tokens = word_tokenize(fulltext.lower()) # convert to lowercase
+    # now cleanup and filter: sources are: https://www.geeksforgeeks.org/nlp/removing-stop-words-nltk-python/ and https://www.geeksforgeeks.org/nlp/how-to-remove-punctuations-in-nltk/
+    # gather stopwords
+    stop_words = set(stopwords.words("english"))
+    clean_fulltext_tokens = [
+        word for word in fulltext_tokens
+        if word not in stop_words and word.isalnum() # only select words if they aren't stopwords and are alphanumeric (i.e. not punctuation)
+    ]
+    return clean_fulltext_tokens
+
+# function to partially preprocess text - tokenize remove punctuation only
+def partial_preprocess_text(fulltext):
+    # tokenize fulltext
+    fulltext_tokens = word_tokenize(fulltext.lower()) # convert to lowercase
+    # now cleanup and filter: sources are: https://www.geeksforgeeks.org/nlp/how-to-remove-punctuations-in-nltk/
+    clean_fulltext_tokens = [
+        word for word in fulltext_tokens
+        if word.isalnum() # only select words if they are alphanumeric (i.e. not punctuation)
+    ]
+    return clean_fulltext_tokens
+
+# function to count proportion of stopwords to see if this is ANY assessment of ambiguity at all
+def calculate_stopword_proportion(fulltext):
+    fulltext_tokens = partial_preprocess_text(fulltext) # get the tokenized stuff without punctuation
+    # now cleanup and filter: sources are: https://www.geeksforgeeks.org/nlp/removing-stop-words-nltk-python/ and https://www.geeksforgeeks.org/nlp/how-to-remove-punctuations-in-nltk/
+    word_count = len(fulltext_tokens) # get the full word count
+    # count stopwords
+    stop_words = set(stopwords.words("english"))
+    stopword_count = 0
+    for word in fulltext_tokens:
+        if word in stop_words:
+            stopword_count = stopword_count + 1
+    return stopword_count / word_count # return proportion
+
+# function to conduct sentiment analysis
+
+
+# function to conduct keyword searching
+
+
 if __name__ == "__main__":
-    print(get_full_text("./privacy_policies/test_privacy_policy.txt")) # just set up to test for testing reasons
+    my_fulltext = get_full_text("./privacy_policies/uo_privacy_policy.txt") # just set up to test for testing reasons
+    print(f"Proportion of stopwords: {calculate_stopword_proportion(my_fulltext)}")
