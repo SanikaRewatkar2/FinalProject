@@ -1,2 +1,5 @@
 requests
 nltk
+transformers
+torch
+sentencepiece

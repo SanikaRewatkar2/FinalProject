@@ -16,7 +16,7 @@ def get_full_text(filepath):
         return fulltext
 
 # function to summarize the privacy policy fulltext
-def summarize_abstractive(fulltext):
+def summarize_abstractive_pegasus(fulltext):
     # Pick model + load pretrained tokenizer
     model_name = "google/pegasus-xsum"
     pegasus_tokenizer = PegasusTokenizer.from_pretrained(model_name)
@@ -26,23 +26,31 @@ def summarize_abstractive(fulltext):
     tokens = pegasus_tokenizer(fulltext, truncation=True, padding="longest", return_tensors="pt")
 
     # Encode + decode summary
-    #encoded_summary = pegasus_model.generate(**tokens)
-    #print(encoded_summary)
-    #decoded_summary = pegasus_tokenizer.decode(encoded_summary[0], skip_special_tokens=True)
+    encoded_summary = pegasus_model.generate(**tokens)
+    print(encoded_summary)
+    decoded_summary = pegasus_tokenizer.decode(encoded_summary[0], skip_special_tokens=True)
 
     # pipeline-based method
-    summarizer = pipeline(
-        "summarization", 
-        model=model_name, 
-        tokenizer=pegasus_tokenizer, 
-        framework="pt"
-    )
+    #summarizer = pipeline(
+    #    "summarization", 
+    #    model=model_name, 
+    #    tokenizer=pegasus_tokenizer, 
+    #    framework="pt"
+    #)
 
-    summary = summarizer(fulltext, min_length=30, max_length=150)
+    #summary = summarizer(fulltext, min_length=30, max_length=150)
+    #return(summary[0]["summary_text"])
+    return(decoded_summary)
+
+
+# source for this is https://www.ibm.com/think/tutorials/abstractive-text-summarization
+def summarize_abstractive_bart(fulltext):
+    # setup summary pipeline
+    summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+    # now get summary
+    summary = summmarizer(fulltext, min_length=30, max_length=150)
     return(summary[0]["summary_text"])
-
-    
 
 if __name__ == "__main__":
     my_fulltext = get_full_text("./privacy_policies/uo_privacy_policy.txt") # just set up to test for testing reasons
-    print(summarize_abstractive(my_fulltext))
+    print(summarize_abstractive_bart(my_fulltext))
