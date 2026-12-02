@@ -11,10 +11,10 @@ from nltk.sentiment.vader import SentimentIntensityAnalyzer
 #nltk.download('vader_lexicon') # grab all the sentiment analysis stuff
 
 # get the spaCy and pytextrank stuff for keyword extraction
-import spacy
-import pytextrank
-nlp = spacy.load("en_core_web_lg")
-nlp.add_pipe("textrank")
+#import spacy
+#import pytextrank
+#nlp = spacy.load("en_core_web_lg")
+#nlp.add_pipe("textrank")
 
 # function to extract fulltext of privacy policy from uploaded files
 def get_full_text(filepath):
@@ -70,6 +70,7 @@ def sentiment_analysis(fulltext):
     my_sentiment_analyzer = SentimentIntensityAnalyzer()
     return my_sentiment_analyzer.polarity_scores(fulltext) # analyze fulltext
 
+'''
 # function to extract and rank keyphrases:
 def rank_phrases(fulltext):
     doc = nlp(fulltext) # get a spaCy doc of the fulltext - https://pypi.org/project/pytextrank/
@@ -87,10 +88,11 @@ def summarize(fulltext):
     for sentence in raw_summary:
         fulltext_summary = fulltext_summary + str(sentence)
     return fulltext_summary
+'''
 
 if __name__ == "__main__":
     my_fulltext = get_full_text("./privacy_policies/amzn_privacy_policy.txt") # just set up to test for testing reasons
     print(f"Proportion of stopwords: {calculate_stopword_proportion(my_fulltext)}")
-    #print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
+    print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
     #print(f"Phrase ranking: {rank_phrases(my_fulltext)}")
-    print(summarize(my_fulltext))
+    #print(summarize(my_fulltext))
