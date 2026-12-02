@@ -10,6 +10,12 @@ from nltk.sentiment.vader import SentimentIntensityAnalyzer
 #nltk.download("punkt_tab")
 #nltk.download('vader_lexicon') # grab all the sentiment analysis stuff
 
+# get the spaCy and pytextrank stuff for keyword extraction
+import spacy
+import pytextrank
+nlp = spacy.load("en_core_web_lg")
+nlp.add_pipe("textrank")
+
 # function to extract fulltext of privacy policy from uploaded files
 def get_full_text(filepath):
     with open(filepath, "r", encoding="utf-8") as f: # open and read file - specify encoding as per https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
@@ -64,10 +70,27 @@ def sentiment_analysis(fulltext):
     my_sentiment_analyzer = SentimentIntensityAnalyzer()
     return my_sentiment_analyzer.polarity_scores(fulltext) # analyze fulltext
 
-# function to conduct keyword searching
+# function to extract and rank keyphrases:
+def rank_phrases(fulltext):
+    doc = nlp(fulltext) # get a spaCy doc of the fulltext - https://pypi.org/project/pytextrank/
+    for phrase in doc._.phrases:
+        print(f"{phrase.text}: rank - {phrase.rank}, count - {phrase.count}")
 
+# function to generate a summary of the text: https://www.geeksforgeeks.org/nlp/text-summarization-in-nlp/
+def summarize(fulltext):
+    #fulltext_tokens = full_preprocess_text(fulltext) # get only non-stopword non-punctuation tokens
+    #reconstructed_fulltext = " ".join(fulltext_tokens) # reconstruct cleaned tokens
+    #print(reconstructed_fulltext)
+    doc = nlp(fulltext)
+    raw_summary = doc._.textrank.summary()
+    fulltext_summary = ""
+    for sentence in raw_summary:
+        fulltext_summary = fulltext_summary + str(sentence)
+    return fulltext_summary
 
 if __name__ == "__main__":
-    my_fulltext = get_full_text("./privacy_policies/uo_privacy_policy.txt") # just set up to test for testing reasons
+    my_fulltext = get_full_text("./privacy_policies/amzn_privacy_policy.txt") # just set up to test for testing reasons
     print(f"Proportion of stopwords: {calculate_stopword_proportion(my_fulltext)}")
-    print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
+    #print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
+    #print(f"Phrase ranking: {rank_phrases(my_fulltext)}")
+    print(summarize(my_fulltext))
