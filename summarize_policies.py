@@ -48,7 +48,7 @@ def summarize_abstractive_bart(fulltext):
     # setup summary pipeline
     summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
     # now get summary
-    summary = summmarizer(fulltext, min_length=30, max_length=150)
+    summary = summarizer(fulltext, min_length=30, max_length=150)
     return(summary[0]["summary_text"])
 
 if __name__ == "__main__":
