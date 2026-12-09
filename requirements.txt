@@ -6,3 +6,5 @@ sentencepiece
 beautifulsoup4
 selenium
 webdriver-manager
+spacy
+textstat

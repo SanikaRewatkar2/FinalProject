@@ -18,6 +18,9 @@ nltk.download('averaged_perceptron_tagger_eng')
 nltk.download("stopwords")
 nltk.download("punkt")
 nltk.download("punkt_tab")
+import spacy
+nlp = spacy.load("en_core_web_sm") # remember to call python -m spacy download en_core_web_sm before running!
+from textstat.textstat import textstatistics
 
 # general ease of processing
 import re
@@ -87,7 +90,7 @@ class P3Analysis:
                 stopword_count = stopword_count + 1
         return stopword_count / word_count # return proportion
 
-    # function to calculate the lemma-level shannon entropy to assess redundancy
+    # function to calculate the lemma-level shannon entropy to measure scope of information
     def shannon_entropy(self, fulltext):
         fulltext_tokens = self.full_preprocess_text(fulltext) # no stopwords
         # source for lemmatization assistance: https://www.geeksforgeeks.org/python/python-lemmatization-with-nltk/
@@ -127,9 +130,21 @@ class P3Analysis:
         fulltext_tokens = self.partial_preprocess_text(fulltext)
         return len(fulltext_tokens)
 
+    # function to assess readability of text: https://www.geeksforgeeks.org/python/readability-index-pythonnlp/
+    def calc_readability(self, fulltext):
+        # I will be using the Flesch-Kincaid readability test as it is commonly used for assessing policy readability
+        # reference is the GFG link up ahead and also https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests
+        # formula: score = 206.835 - 1.015(num_words / num_sentences) - 84.6(num_syllables / num_words)
+        # range from 0-100, where a higher score means it's easier to read
+        num_words = self.word_count(fulltext) # get the total number of words
+        doc = nlp(fulltext) # setup spacy doc
+        num_sentences = len(list(doc.sents)) # get total num sentences
+        num_syllables = textstatistics().syllable_count(fulltext) # get total num syllables
+        return (206.835 - (1.015*(float(num_words/num_sentences))) - (84.6*(float(num_syllables/num_words))))
+
 if __name__ == "__main__":
     analysis = P3Analysis()
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
-    my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/wlmrt_privacy_policy.txt") # just set up to test for testing reasons
-    print(analysis.shannon_entropy(my_fulltext))
-    print(analysis.word_count(my_fulltext))    
+    my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/walmart_privacy_policy.txt") # just set up to test for testing reasons
+    #print(analysis.shannon_entropy(my_fulltext))
+    print(analysis.calc_readability(my_fulltext))    
