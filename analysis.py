@@ -154,6 +154,7 @@ if __name__ == "__main__":
     analysis = P3Analysis()
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
     my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/walmart_privacy_policy.txt") # just set up to test for testing reasons
+    print(f"Word Count: {analysis.word_count(my_fulltext)} words")
     print(f"Time to Read: {round(analysis.time_to_read(my_fulltext), 2)} mins")
     print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
     print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
