@@ -10,14 +10,18 @@ import nltk
 # nltk.download('all') - hold off on this for now
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
-#nltk.download("stopwords")
-#nltk.download("punkt")
-#nltk.download("punkt_tab")
-#nltk.download('vader_lexicon') # grab all the sentiment analysis stuff
+from nltk.stem import WordNetLemmatizer
+from nltk import pos_tag    
+nltk.download('wordnet')    
+nltk.download('omw-1.4') 
+nltk.download('averaged_perceptron_tagger_eng') 
+nltk.download("stopwords")
+nltk.download("punkt")
+nltk.download("punkt_tab")
 
 # general ease of processing
 import re
-
+from math import log2
 
 # backend class with all reading/processing/etc functionality so we don't clutter up the dashboard
 class P3Analysis:
@@ -37,6 +41,14 @@ class P3Analysis:
         for element in only_text_html:
             alltext = alltext + element.text + " "
         return alltext
+
+    # function to extract fulltext of privacy policy from uploaded files (for testing purposes)
+    def get_full_text_from_file(self, filepath):
+        with open(filepath, "r", encoding="utf-8") as f: # open and read file - specify encoding as per https://stackoverflow.com/questions/9233027/unicodedecodeerror-charmap-codec-cant-decode-byte-x-in-position-y-character
+            all_lines = f.readlines() # get all lines https://www.w3schools.com/python/ref_file_readlines.asp
+            fulltext = "".join(all_lines) # join into array https://dnmtechs.com/pythons-join-method-a-replacement-for-phps-implode/
+            fulltext = fulltext.replace("\n", " ") # replace newlines with spaces https://www.w3schools.com/python/ref_string_replace.asp
+            return fulltext
 
     # function to preprocess text - remove punctuation, remove stopwords, tokenize, etc
     def full_preprocess_text(self, fulltext):
@@ -62,7 +74,7 @@ class P3Analysis:
         ]
         return clean_fulltext_tokens
 
-    # function to count proportion of stopwords to see if this is ANY assessment of ambiguity at all
+    # function to count proportion of stopwords to assess % of superfluous/irrelevant language
     def calculate_stopword_proportion(self, fulltext):
         fulltext_tokens = self.partial_preprocess_text(fulltext) # get the tokenized stuff without punctuation
         # now cleanup and filter: sources are: https://www.geeksforgeeks.org/nlp/removing-stop-words-nltk-python/ and https://www.geeksforgeeks.org/nlp/how-to-remove-punctuations-in-nltk/
@@ -75,6 +87,45 @@ class P3Analysis:
                 stopword_count = stopword_count + 1
         return stopword_count / word_count # return proportion
 
+    # function to calculate the lemma-level shannon entropy to assess redundancy
+    def shannon_entropy(self, fulltext):
+        fulltext_tokens = self.full_preprocess_text(fulltext) # no stopwords
+        # source for lemmatization assistance: https://www.geeksforgeeks.org/python/python-lemmatization-with-nltk/
+        lemmatizer = WordNetLemmatizer()
+        tagged_tokens = pos_tag(fulltext_tokens) # tag each token with part of speech for easy lemmatization
+        fulltext_lemmas = []
+        # iterate over each token and process/lemmatize accordingly
+        for token, tag in tagged_tokens:
+            lemma_tag = "n" # default tag for processesing
+            first_letter_tag = tag[0] # now get lemma tag from first letter of tag
+            match first_letter_tag:
+                case "J":
+                    lemma_tag = "a"
+                case "V":
+                    lemma_tag = "v"
+                case "N":
+                    lemma_tag = "n"
+                case "R":
+                    lemma_tag = "r"
+            fulltext_lemmas.append(lemmatizer.lemmatize(token, lemma_tag))
+        #return fulltext_lemmas # test line
+        # now get frequencies of each lemma: https://www.geeksforgeeks.org/python/python-list-frequency-of-elements/ and https://www.geeksforgeeks.org/python/python-dictionary-get-method/
+        lemma_frequencies = {}
+        for lemma in fulltext_lemmas:
+            lemma_frequencies[lemma] = lemma_frequencies.get(lemma, 0) + 1
+        # return lemma_frequencies # test line
+        # time to calculate entropy: https://en.wikipedia.org/wiki/Entropy_(information_theory) and https://stackoverflow.com/questions/40496410/entropy-for-text-in-python
+        # conert freq to proportions to calc entropy and then calculate entropy
+        entropy = 0
+        for lemma in lemma_frequencies:
+            lemma_proportion = lemma_frequencies[lemma] / len(fulltext_lemmas)
+            entropy = entropy - (lemma_proportion * log2(lemma_proportion))
+        return entropy
+
+
 if __name__ == "__main__":
     analysis = P3Analysis()
-    print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
+    #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
+    my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/wlmrt_privacy_policy.txt") # just set up to test for testing reasons
+    print(analysis.shannon_entropy(my_fulltext))
+        
