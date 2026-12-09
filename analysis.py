@@ -122,10 +122,14 @@ class P3Analysis:
             entropy = entropy - (lemma_proportion * log2(lemma_proportion))
         return entropy
 
+    # function to calculate word count for, uh, verbosity comparison?
+    def word_count(self, fulltext):
+        fulltext_tokens = self.partial_preprocess_text(fulltext)
+        return len(fulltext_tokens)
 
 if __name__ == "__main__":
     analysis = P3Analysis()
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
     my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/wlmrt_privacy_policy.txt") # just set up to test for testing reasons
     print(analysis.shannon_entropy(my_fulltext))
-        
+    print(analysis.word_count(my_fulltext))    
