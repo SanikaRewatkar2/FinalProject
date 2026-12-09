@@ -131,7 +131,7 @@ class P3Analysis:
         return len(fulltext_tokens)
 
     # function to assess readability of text: https://www.geeksforgeeks.org/python/readability-index-pythonnlp/
-    def calc_readability(self, fulltext):
+    def fk_readability(self, fulltext):
         # I will be using the Flesch-Kincaid readability test as it is commonly used for assessing policy readability
         # reference is the GFG link up ahead and also https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests
         # formula: score = 206.835 - 1.015(num_words / num_sentences) - 84.6(num_syllables / num_words)
@@ -147,4 +147,4 @@ if __name__ == "__main__":
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
     my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/walmart_privacy_policy.txt") # just set up to test for testing reasons
     #print(analysis.shannon_entropy(my_fulltext))
-    print(analysis.calc_readability(my_fulltext))    
+    print(analysis.fk_readability(my_fulltext))
