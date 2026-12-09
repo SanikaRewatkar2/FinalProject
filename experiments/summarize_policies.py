@@ -52,5 +52,5 @@ def summarize_abstractive_bart(fulltext):
     return(summary[0]["summary_text"])
 
 if __name__ == "__main__":
-    my_fulltext = get_full_text("./privacy_policies/uo_privacy_policy.txt") # just set up to test for testing reasons
+    my_fulltext = get_full_text("./privacy_policies/urban_outfitters_privacy_policy.txt") # just set up to test for testing reasons
     print(summarize_abstractive_bart(my_fulltext))

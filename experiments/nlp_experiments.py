@@ -91,7 +91,7 @@ def summarize(fulltext):
 '''
 
 if __name__ == "__main__":
-    my_fulltext = get_full_text("./privacy_policies/amzn_privacy_policy.txt") # just set up to test for testing reasons
+    my_fulltext = get_full_text("./privacy_policies/amazon_privacy_policy.txt") # just set up to test for testing reasons
     print(f"Proportion of stopwords: {calculate_stopword_proportion(my_fulltext)}")
     print(f"Sentiment analysis score: {sentiment_analysis(my_fulltext)}")
     #print(f"Phrase ranking: {rank_phrases(my_fulltext)}")
