@@ -27,13 +27,15 @@ class P3Analysis:
         response = requests.get(my_url) # get text
         scraped_html = BeautifulSoup(response.content, "html.parser")
         # print(scraped_html)
-        allcontent = scraped_html.find("body").find("article").find_all(class_=re.compile(r"content"))
+        #allcontent = scraped_html.find("body").find("article").find_all(class_=re.compile(r"content"))
+        only_text_html = scraped_html.find("body").find_all("p")
         # ok now get just the text not html
         alltext = ""
-        for content in allcontent:
-            only_text_html = content.find_all(["h1", "h2", "h3", "h4", "p", "ul", "ol", "li", "th", "td"]) # thank you to https://stackoverflow.com/questions/20648660/python-beautifulsoup-give-multiple-tags-to-findall
-            for element in only_text_html:
-                alltext = alltext + element.text + " "
+        #for content in allcontent:
+            #only_text_html = content.find_all(["h1", "h2", "h3", "h4", "p", "ul", "ol", "li", "th", "td"]) # thank you to https://stackoverflow.com/questions/20648660/python-beautifulsoup-give-multiple-tags-to-findall
+        #    only_text_html = content.find_all("p") # mini that only gets paragraph text even though I know that's not all relevant content on a page aaa
+        for element in only_text_html:
+            alltext = alltext + element.text + " "
         return alltext
 
     # function to preprocess text - remove punctuation, remove stopwords, tokenize, etc
@@ -75,4 +77,4 @@ class P3Analysis:
 
 if __name__ == "__main__":
     analysis = P3Analysis()
-    print(analysis.scrape_static_test("https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/"))
+    print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
