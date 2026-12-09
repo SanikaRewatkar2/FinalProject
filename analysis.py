@@ -142,9 +142,18 @@ class P3Analysis:
         num_syllables = textstatistics().syllable_count(fulltext) # get total num syllables
         return (206.835 - (1.015*(float(num_words/num_sentences))) - (84.6*(float(num_syllables/num_words))))
 
+    # function to measure average reading time in minutes
+    # my algorithm is modified from https://pypi.org/project/readtime/ but I'm not using image weight
+    def time_to_read(self, fulltext):
+        # basicalluy time to read for an average human is 265 words per minute
+        num_words = self.word_count(fulltext)
+        return num_words / 265 # can modify to return seconds if you'd prefer
+
+# main method to test
 if __name__ == "__main__":
     analysis = P3Analysis()
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
     my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/walmart_privacy_policy.txt") # just set up to test for testing reasons
-    #print(analysis.shannon_entropy(my_fulltext))
-    print(analysis.fk_readability(my_fulltext))
+    print(f"Time to Read: {round(analysis.time_to_read(my_fulltext), 2)} mins")
+    print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
+    print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
