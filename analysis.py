@@ -12,12 +12,12 @@ from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from nltk.stem import WordNetLemmatizer
 from nltk import pos_tag    
-nltk.download('wordnet')    
-nltk.download('omw-1.4') 
-nltk.download('averaged_perceptron_tagger_eng') 
-nltk.download("stopwords")
-nltk.download("punkt")
-nltk.download("punkt_tab")
+#nltk.download('wordnet')    
+#nltk.download('omw-1.4') 
+#nltk.download('averaged_perceptron_tagger_eng') 
+#nltk.download("stopwords")
+#nltk.download("punkt")
+#nltk.download("punkt_tab")
 import spacy
 nlp = spacy.load("en_core_web_sm") # remember to call python -m spacy download en_core_web_sm before running!
 from textstat.textstat import textstatistics
@@ -157,4 +157,5 @@ if __name__ == "__main__":
     print(f"Word Count: {analysis.word_count(my_fulltext)} words")
     print(f"Time to Read: {round(analysis.time_to_read(my_fulltext), 2)} mins")
     print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
+    print(f"Stopword Percentage: {round(analysis.calculate_stopword_proportion(my_fulltext), 2) * 100}%")
     print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")

@@ -1,0 +1,210 @@
+Metrics for amazon_privacy_policy.txt: 
+Word Count: 3547 words
+Time To Read: 13.38 mins
+Readability: 22.78 out of 100
+Stopword Percentage: 44.0%
+Entropy: 7.98
+
+Metrics for anthropic_privacy_policy.txt: 
+Word Count: 6073 words
+Time To Read: 22.92 mins
+Readability: 22.02 out of 100
+Stopword Percentage: 43.0%
+Entropy: 8.45
+
+Metrics for ap_privacy_policy.txt: 
+Word Count: 9388 words
+Time To Read: 35.43 mins
+Readability: 23.62 out of 100
+Stopword Percentage: 40.0%
+Entropy: 8.36
+
+Metrics for bbc_privacy_policy.txt: 
+Word Count: 8451 words
+Time To Read: 31.89 mins
+Readability: 34.54 out of 100
+Stopword Percentage: 47.0%
+Entropy: 8.53
+
+Metrics for canva_privacy_policy.txt: 
+Word Count: 9838 words
+Time To Read: 37.12 mins
+Readability: 31.6 out of 100
+Stopword Percentage: 46.0%
+Entropy: 8.47
+
+Metrics for chatgpt_privacy_policy.txt: 
+Word Count: 4548 words
+Time To Read: 17.16 mins
+Readability: 30.51 out of 100
+Stopword Percentage: 47.0%
+Entropy: 7.99
+
+Metrics for discord_privacy_policy.txt: 
+Word Count: 6074 words
+Time To Read: 22.92 mins
+Readability: 38.99 out of 100
+Stopword Percentage: 46.0%
+Entropy: 8.25
+
+Metrics for dominos_privacy_policy.txt: 
+Word Count: 6875 words
+Time To Read: 25.94 mins
+Readability: 29.23 out of 100
+Stopword Percentage: 44.0%
+Entropy: 8.4
+
+Metrics for epa_privacy_policy.txt: 
+Word Count: 1831 words
+Time To Read: 6.91 mins
+Readability: 26.14 out of 100
+Stopword Percentage: 44.0%
+Entropy: 7.79
+
+Metrics for github_privacy_policy.txt: 
+Word Count: 5993 words
+Time To Read: 22.62 mins
+Readability: 25.88 out of 100
+Stopword Percentage: 41.0%
+Entropy: 8.56
+
+Metrics for google_privacy_policy.txt: 
+Word Count: 6283 words
+Time To Read: 23.71 mins
+Readability: 36.71 out of 100
+Stopword Percentage: 43.0%
+Entropy: 7.99
+
+Metrics for grubhub_privacy_policy.txt: 
+Word Count: 6131 words
+Time To Read: 23.14 mins
+Readability: 29.45 out of 100
+Stopword Percentage: 45.0%
+Entropy: 8.27
+
+Metrics for linkedin_privacy_policy.txt: 
+Word Count: 6667 words
+Time To Read: 25.16 mins
+Readability: 38.39 out of 100
+Stopword Percentage: 47.0%
+Entropy: 8.29
+
+Metrics for nasa_privacy_policy.txt: 
+Word Count: 2197 words
+Time To Read: 8.29 mins
+Readability: 30.98 out of 100
+Stopword Percentage: 41.0%
+Entropy: 7.81
+
+Metrics for netflix_privacy_policy.txt: 
+Word Count: 10283 words
+Time To Read: 38.8 mins
+Readability: 18.67 out of 100
+Stopword Percentage: 43.0%
+Entropy: 8.13
+
+Metrics for nps_privacy_policy.txt: 
+Word Count: 883 words
+Time To Read: 3.33 mins
+Readability: 41.22 out of 100
+Stopword Percentage: 47.0%
+Entropy: 7.05
+
+Metrics for pinterest_privacy_policy.txt: 
+Word Count: 7797 words
+Time To Read: 29.42 mins
+Readability: 35.08 out of 100
+Stopword Percentage: 46.0%
+Entropy: 8.35
+
+Metrics for reddit_privacy_policy.txt: 
+Word Count: 7849 words
+Time To Read: 29.62 mins
+Readability: 24.18 out of 100
+Stopword Percentage: 43.0%
+Entropy: 8.15
+
+Metrics for red_cross_privacy_policy.txt: 
+Word Count: 1823 words
+Time To Read: 6.88 mins
+Readability: 17.01 out of 100
+Stopword Percentage: 41.0%
+Entropy: 7.84
+
+Metrics for reuters_privacy_policy.txt: 
+Word Count: 9881 words
+Time To Read: 37.29 mins
+Readability: 9.01 out of 100
+Stopword Percentage: 40.0%
+Entropy: 8.66
+
+Metrics for sierra_club_privacy_policy.txt: 
+Word Count: 3588 words
+Time To Read: 13.54 mins
+Readability: 25.94 out of 100
+Stopword Percentage: 45.0%
+Entropy: 8.06
+
+Metrics for spotify_privacy_policy.txt: 
+Word Count: 6509 words
+Time To Read: 24.56 mins
+Readability: 36.97 out of 100
+Stopword Percentage: 43.0%
+Entropy: 8.1
+
+Metrics for stack_overflow_privacy_policy.txt: 
+Word Count: 8332 words
+Time To Read: 31.44 mins
+Readability: 29.01 out of 100
+Stopword Percentage: 46.0%
+Entropy: 8.36
+
+Metrics for taco_bell_privacy_policy.txt: 
+Word Count: 7899 words
+Time To Read: 29.81 mins
+Readability: 24.5 out of 100
+Stopword Percentage: 45.0%
+Entropy: 8.47
+
+Metrics for tiktok_privacy_policy.txt: 
+Word Count: 4209 words
+Time To Read: 15.88 mins
+Readability: 26.9 out of 100
+Stopword Percentage: 45.0%
+Entropy: 8.19
+
+Metrics for tumblr_privacy_policy.txt: 
+Word Count: 6926 words
+Time To Read: 26.14 mins
+Readability: 39.98 out of 100
+Stopword Percentage: 50.0%
+Entropy: 8.27
+
+Metrics for urban_outfitters_privacy_policy.txt: 
+Word Count: 2226 words
+Time To Read: 8.4 mins
+Readability: 38.38 out of 100
+Stopword Percentage: 43.0%
+Entropy: 7.49
+
+Metrics for walmart_privacy_policy.txt: 
+Word Count: 7224 words
+Time To Read: 27.26 mins
+Readability: 27.14 out of 100
+Stopword Percentage: 43.0%
+Entropy: 8.39
+
+Metrics for weather_privacy_policy.txt: 
+Word Count: 13893 words
+Time To Read: 52.43 mins
+Readability: 26.69 out of 100
+Stopword Percentage: 42.0%
+Entropy: 8.52
+
+Metrics for zoom_privacy_policy.txt: 
+Word Count: 7853 words
+Time To Read: 29.63 mins
+Readability: 16.51 out of 100
+Stopword Percentage: 41.0%
+Entropy: 8.34
+
