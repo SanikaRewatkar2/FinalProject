@@ -39,9 +39,18 @@ class EDA_pipeline:
         readability_quantiles = f"{round(min(readabilities),2)} {" ".join([str(round(q, 2)) for q in statistics.quantiles(readabilities)])} {round(max(readabilities),2)}"
         stopword_quantiles = f"{round(min(stop_word_proportions),2)} {" ".join([str(round(q, 2)) for q in statistics.quantiles(stop_word_proportions)])} {round(max(stop_word_proportions),2)}"
         entropy_quantiles = f"{round(min(entropies),2)} {" ".join([str(round(q, 2)) for q in statistics.quantiles(entropies)])} {round(max(entropies),2)}"
+        # and get correlations to establish what the "average privacy policy trends" are: https://docs.python.org/3/library/statistics.html#statistics.correlation
+        # going to get correlations across wordcounts (time is directly proportional to wordcount so left out), readabilties, stopword props, and entropies
+        wordcount_readability_corr = round(statistics.correlation(word_counts, readabilities), 4)
+        wordcount_stopword_corr = round(statistics.correlation(word_counts, stop_word_proportions),4)
+        wordcount_entropy_corr = round(statistics.correlation(word_counts, entropies),4)
+        readability_stopword_corr = round(statistics.correlation(readabilities, stop_word_proportions),4)
+        readability_entropy_corr = round(statistics.correlation(readabilities, entropies),4)
+        stopword_entropy_corr = round(statistics.correlation(stop_word_proportions,entropies),4)
+
         # and write to file
-        with open("./eda_results_total.txt", "a") as summary_file:
-            my_summary = [f"Final Metric Summaries: \n", f"Word Count: {wordcount_quantiles}\n", f"Time To Read: {times_quantities}\n", f"Readability: {readability_quantiles}\n", f"Stopword Proportion: {stopword_quantiles}\n", f"Entropy: {entropy_quantiles}\n"] # help: https://www.geeksforgeeks.org/python/python-program-to-get-the-file-name-from-the-file-path/
+        with open("./eda_results_summary.txt", "a") as summary_file:
+            my_summary = [f"Final Metric Summaries: \n", f"Word Count: {wordcount_quantiles}\n", f"Time To Read: {times_quantities}\n", f"Readability: {readability_quantiles}\n", f"Stopword Proportion: {stopword_quantiles}\n", f"Entropy: {entropy_quantiles}\n", f"Correlation between Word Count and Readability: {wordcount_readability_corr}\n", f"Correlation between Word Count and Stopword Proportion: {wordcount_stopword_corr}\n", f"Correlation between Word Count and Entropy: {wordcount_entropy_corr}\n", f"Correlation between Readability and Stopword Proportion: {readability_stopword_corr}\n", f"Correlation between Readability and Entropy: {readability_entropy_corr}\n", f"Correlation between Stopword Proportion and Entropy: {stopword_entropy_corr}\n"] # help: https://www.geeksforgeeks.org/python/python-program-to-get-the-file-name-from-the-file-path/
             summary_file.writelines(my_summary) # write entry to file
             summary_file.close()
                 

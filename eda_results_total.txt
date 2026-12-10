@@ -1,6 +1,0 @@
-Final Metric Summaries: 
-Word Count: 883 4053.75 6588.0 8007.25 13893
-Time To Read: 3.33 15.3 24.86 30.22 52.43
-Readability: 9.01 24.04 28.08 35.49 41.22
-Stopword Proportion: 0.4 0.43 0.44 0.46 0.5
-Entropy: 7.05 7.99 8.27 8.41 8.66
