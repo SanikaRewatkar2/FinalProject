@@ -21,6 +21,7 @@ from nltk import pos_tag
 import spacy
 nlp = spacy.load("en_core_web_sm") # remember to call python -m spacy download en_core_web_sm before running!
 from textstat.textstat import textstatistics
+from pyAutoSummarizer.base import summarization
 
 # general ease of processing
 import re
@@ -149,6 +150,9 @@ class P3Analysis:
         num_words = self.word_count(fulltext)
         return num_words / 265 # can modify to return seconds if you'd prefer
 
+    # function for extractive summarization
+    # reference: https://pypi.org/project/pyautosummarizer/
+
 # main method to test
 if __name__ == "__main__":
     analysis = P3Analysis()
@@ -159,3 +163,4 @@ if __name__ == "__main__":
     print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
     print(f"Stopword Percentage: {round(analysis.calculate_stopword_proportion(my_fulltext), 2) * 100}%")
     print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
+    print(f"Summary: {analysis.summarize_extractive(my_fulltext)}")
