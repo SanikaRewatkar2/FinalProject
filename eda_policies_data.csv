@@ -1,0 +1,203 @@
+Filename,Word Count,Time To Read,Readability,Stopword Proportion,Entropy,Summary
+amazon_privacy_policy.txt,3547,13.38,22.78,0.44,7.98,"Amazon collects and processes your personal information when you use its products and services, including its website, apps, and physical stores. The data collected includes information you provide (like your name, address, and payment details), automatic information (like cookies and device usage), and data from other sources (like updated delivery information). This data helps Amazon operate services, deliver products, recommend items, and improve customer experiences. 
+
+Amazon uses your data for various purposes, including processing orders, troubleshooting issues, personalizing advertising, and complying with legal requirements. Your information may be shared with subsidiaries and third-party service providers for order fulfillment, payment processing, marketing, and other operational tasks. Amazon does not sell your personal information.
+
+Security measures are in place to protect your data, and you can access and manage your personal information via your account settings on Amazon's site. If you do not wish to have certain information collected, you have options to adjust your preferences, but this may limit your service use. Amazon does not knowingly collect data from children under 13. For further details, you can consult the full Privacy Policy or contact Amazon’s Customer Service."
+anthropic_privacy_policy.txt,6073,22.92,22.02,0.43,8.45,"Anthropic collects various types of personal data when you use their services, including identity information such as your name and email, payment details if you make purchases, and content you input while interacting with their AI. This data is collected directly from users or automatically through their website. They may also receive data from third-party sources to help train their AI models. 
+
+Anthropic uses this information to provide and improve their services, communicate updates, and ensure safety and security. They may share your data with affiliated partners, service providers, or in legal circumstances and do not use it for targeted advertising under the definition in applicable laws.
+
+You have rights regarding your data, such as the right to access, delete, or correct it, depending on the laws in your region. Data is stored based on necessity, and they implement security measures to protect it. The data may be transferred internationally, complying with legal standards for privacy. Additionally, Anthropic aims not to knowingly collect data from children under 18. 
+
+For questions or requests about your data, you can contact Anthropic via their provided email addresses."
+ap_privacy_policy.txt,9388,35.43,23.62,0.4,8.36,"This Privacy Policy explains how the Associated Press (AP) collects and uses your personal data when you use their services. 
+
+AP collects information you provide, like your name, email, address, and payment details when you sign up, comment, or make a donation. They also gather data automatically from your device, such as your IP address, location, and browsing activity. Third parties, including partners and service providers like advertising and analytics companies, may also collect information about you. 
+
+AP uses this data to deliver and improve services, process donations, communicate with you, and personalize your experience, as well as for marketing and advertising purposes. They may share your data with affiliates, service providers, marketing partners, and advertisers. 
+
+Your data may be retained as long as necessary and is protected with security measures, although no system is completely secure. If you're in California or other states with privacy laws, you have rights to access, correct, or delete your information and opt-out of sharing for targeted advertising. 
+
+The policy also notes that the services are not for users under 18. For questions or requests about your data, you can contact AP through the provided email."
+bbc_privacy_policy.txt,8451,31.89,34.54,0.47,8.53,"BBC Studios collects personal information from users for various purposes, including content distribution and marketing. The data collected may include your name, email address, phone number, date of birth, country, and payment information when you register for accounts or purchase products. They also gather data automatically through cookies and log files, which record your interactions with their services. Additionally, they may use aggregated data from third-party sources to better understand consumer behavior. Your information can be shared within the BBC group for marketing and analysis, with suppliers for service operations, and potentially with law enforcement if necessary. Users have rights regarding their data, including access to it, correction, and deletion, and can opt out of targeted marketing. They can also manage privacy settings through their accounts or browsers. Information is stored primarily in the UK, but may be handled internationally, with appropriate safeguards in place. BBC Studios emphasizes their commitment to securing personal information, adhering to data protection laws, and respecting user privacy preferences. Users are encouraged to review and manage their communication choices, such as unsubscribing from marketing communications."
+canva_privacy_policy.txt,9838,37.12,31.6,0.46,8.47,"Canva's privacy policy outlines how it collects, uses, and shares your information when you use its services. The data collected includes:
+
+1. Information you provide directly, such as your name, email, phone number, and any messages you send.
+2. Information from third-party services, like Facebook, when you log in or connect these accounts to Canva.
+3. Information from public sources and data providers, like job titles and company details, to personalize offers.
+4. Automatically collected data, including user activity and analytics for improving the service.
+5. Cookies and tracking technologies that monitor how you use the site.
+6. Device information, including unique identifiers from your devices or location data.
+7. Content uploaded, such as images and designs you create.
+
+Canva uses this information to provide services, improve user experiences, and communicate updates or advertisements. It may share data with affiliates, service providers, or third parties with your consent, and it may also share anonymized data or data required by law. You have control over your account settings, including how your data is used. If using a school email, data may also be shared with your educational institution. Overall, your data is processed securely, but some risks exist in online services."
+chatgpt_privacy_policy.txt,4548,17.16,30.51,0.47,7.99,"OpenAI collects various types of personal data when you use its services, including your name, contact details, account information, payment details, and any content you provide (like chat prompts and uploaded files). They also gather information from your interactions with the services, such as logs detailing how you use the site, your device information, and your location via IP address or GPS. Additionally, data may come from third parties, such as security partners or advertisers.
+
+OpenAI uses this data to operate and improve its services, personalize user experiences, communicate with users, prevent fraud, and comply with legal obligations. They may share your data with service providers who help with various business functions, during business transfers, or when required by law. Users can control their data, including opting in or out of content usage for model training.
+
+OpenAI retains your personal data only as long as necessary for service provision or legal obligations. Users can access, delete, or request corrections to their personal data, depending on local laws. OpenAI doesn't knowingly collect data from children under 13. For privacy concerns or requests, users can contact OpenAI directly."
+discord_privacy_policy.txt,6074,22.92,38.99,0.46,8.25,"This Privacy Policy explains how Discord collects and manages your personal data, with Discord Netherlands BV being in charge for users in the EEA, and Discord Inc. for everyone else. They value your privacy and do not sell your personal information. Data collected includes:
+
+1. Account information: Username, password, contact info, age, and IP address.
+2. Content you create: Messages, files, and server content you upload.
+3. Payment details: If you make purchases, they collect billing info through payment processors like Stripe and PayPal.
+4. Usage data: Information on how you use Discord, such as friends added and servers joined.
+5. Device info: Data about your device and how you access Discord, like IP addresses and operating system details.
+6. Information from third parties: Data from other users and platforms you interact with.
+
+Discord uses this information to improve services, ensure safety, customize experiences, and comply with legal requirements. They allow users to control their privacy settings and customize their information sharing. Data may be shared with vendors, law enforcement, or in case of business transfers. You can access, edit, or delete your information through your account settings."
+dominos_privacy_policy.txt,6875,25.94,29.23,0.44,8.4,"This Privacy Policy explains how Domino's Pizza LLC collects and uses your personal information. They gather data when you use their websites, mobile apps, or place orders by phone or in stores. Information collected includes your name, contact details, order history, payment information, and favorites. They also gather data automatically from your device, like your IP address and device type, using cookies and other tracking technologies. This information helps them personalize your experience, fulfill orders, and send you updates.
+
+Domino's may share your information with third parties, such as payment processors, advertising partners, and franchisees, who operate under their own privacy policies. They may also collect data from sources like delivery marketplaces and social media. 
+
+You have rights regarding your data, including the ability to access, correct, or delete your information. You can also opt out of marketing communications. If you use the loyalty program, your data may be shared for analytics and targeted advertising purposes.
+
+Domino's emphasizes that they take measures to protect your data but cannot guarantee full security. If you have further questions, you can contact them through their website or email."
+epa_privacy_policy.txt,1831,6.91,26.14,0.44,7.79,"This privacy policy details how the EPA collects and manages data from visitors to its website. The EPA does not collect personal information unless you provide it voluntarily. They collect non-personal data like the date, time, IP address, browser type, the referring URL, request status, and pages visited for security and analysis purposes. This information is collected automatically and stored in log files, along with data processed by Google Analytics, which uses cookies to track website metrics but does not identify individuals.
+
+Children's information under 13 is protected under COPPA, and little information is collected unless necessary, and it will not be shared unless parents consent. If personal information is collected through forms or emails, the EPA will inform you of the purpose and how it will be used and protected. The EPA values security and monitors traffic to prevent unauthorized access. The policy states that personally identifiable information is collected only if willingly provided, and your privacy is assured when visiting their website. You can opt-out of cookies via your browser settings."
+github_privacy_policy.txt,5993,22.62,25.88,0.41,8.56,"GitHub collects personal data, which is any information that can be linked to you, when you use its services. This data is gathered by GitHub, Inc. or GitHub B.V., and can come from you directly, automatically from your devices, or from third parties. When you're given a GitHub account by an organization like a school or employer, that organization mainly controls your data, while GitHub acts as a processor under their guidelines.
+
+The personal data collected includes account details (name, email, password), user content (code, text, images), demographic info (gender, ethnicity), payment information, and any feedback you provide. Automatically, GitHub collects device usage data, cookies, IP addresses, and location data. Data can also come from other users or publicly available information.
+
+GitHub uses this data for service operations, communication, security, and product improvement. It may share your data with organizations you belong to, authorized authorities, business partners, and service providers. Users have rights regarding their data, like accessing, correcting, and deleting it. GitHub ensures data protection measures are in place and complies with privacy laws."
+google_privacy_policy.txt,6283,23.71,36.71,0.43,7.99,"When you use Google services, they collect various types of personal information to improve and personalize your experience. This includes personal information you provide, like your name, email, and phone number when creating an account. Even without an account, Google gathers data like the device you use, browsing history, and your activity on their services (what you search for, videos you watch, and your location). They collect information through technologies such as cookies and device identifiers. Google also takes data from public sources and partners for purposes like advertising and service improvements.
+
+Google uses this data for multiple reasons, including providing services, improving user experience, and personalizing ads. You have control over your information—through your Google Account settings, you can manage what data is collected, see your activity history, and delete or export your information.
+
+Google does not sell your personal information and only shares it outside the company with your consent, for legal reasons, or with trusted partners for processing purposes. They also implement security measures to protect your data and comply with relevant legislation regarding your privacy rights."
+grubhub_privacy_policy.txt,6131,23.14,29.45,0.45,8.27,"Grubhub Holdings Inc. and its affiliates collect various types of personal data when you use their services, which include their websites and apps. The information collected includes:
+
+1. Identifiers: Your name, address, phone number, and email, plus other identifiers like IP address and unique account numbers.
+2. Payment Information: Credit or debit card details for processing orders.
+3. Commercial Information: Your order history and buying patterns.
+4. Internet Usage Information: Data on how you interact with their online platform.
+5. Geolocation Data: Your approximate or precise location when using the service.
+6. Audio and Video Information: Call recordings when you contact customer support.
+7. Protected Characteristics: Information like your age for legal reasons.
+8. Education Information: Student ID numbers from schools using their services.
+9. Inferences: Insights about your preferences based on usage.
+10. Communications Content: Records of your communications with Grubhub.
+
+Grubhub uses this data to improve services and send communications, and may share it with partners for advertising. They do not sell personal information but may disclose it for necessary business purposes or legal obligations. You can manage your data preferences and request access or deletion of your information through their platform."
+linkedin_privacy_policy.txt,6667,25.16,38.39,0.47,8.29,"LinkedIn collects various types of personal data from users (""Members"") and visitors (""Visitors"") to its platform. When creating an account, users provide information like their name, email, location, and password. They can also share details such as work experience and education on their profiles. Additionally, LinkedIn collects data from user interactions, uploaded content, and connections made within the platform. It gathers information from other sources, including public mentions and calendar-syncing features.
+
+LinkedIn uses this data to enhance its services, personalize user experiences, suggest connections and job opportunities, and improve its ad targeting. Users can control their profile visibility and have the option to review and delete their data. LinkedIn may share user data with affiliates (like Microsoft), third-party service providers, and under legal obligations, but does not sell personal data to advertisers without consent.
+
+Personal data is generally retained as long as the account is active or needed for legal compliance. Users have various rights concerning their data, including accessing, correcting, or deleting it. LinkedIn also implements security measures to protect user information and may update its policy, notifying users of significant changes."
+nasa_privacy_policy.txt,2197,8.29,30.98,0.41,7.81,"NASA's privacy policy explains how it collects, uses, and shares information from visitors on its website. Information collected includes automatically obtained data like your IP address, browser type, and the pages you visit, as well as personal information if you submit forms or emails. This may also include data from children under 13, but only with parental consent. The site uses cookies to improve your experience but you can disable them if you prefer.
+
+NASA may share your information with other government agencies when necessary or with private organizations to enhance site functionalities. They do not create individual user profiles nor attempt to track personal behavior, except in specific legal circumstances.
+
+If you provide personal data, NASA will use it to respond to your inquiries and improve services. However, sensitive information should not be sent via email. Your data is protected under various federal privacy laws, and NASA is committed to protecting users' information and ensuring website accessibility for all. Note that while NASA links to external websites, it is not responsible for their privacy practices."
+netflix_privacy_policy.txt,10283,38.8,18.67,0.43,8.13,"This privacy policy outlines how Netflix collects, uses, and shares your personal information when you use its service. The data collected includes:
+
+1. Personal details: Name, email, phone number, address, date of birth, and other identifiers.
+2. Payment information: Credit card details, billing address, and payment history.
+3. Purchase information: History and habits regarding purchases made on Netflix.
+4. Account details: Profile settings, viewing history, and feedback.
+5. Usage data: Interaction with the service, including playback history, search queries, and voice inputs.
+6. Advertising data: Information about ads viewed and interactions with them, including device info and inferred interests.
+7. Device information: Data about devices used to access Netflix, like device IDs and IP addresses.
+8. Communication data: Records of interactions with Netflix, like customer support chats.
+
+Netflix collects this information directly from you, automatically through your usage, and from third-party partners like service providers and advertisers. The data is used for service improvement, personalization, marketing, and compliance with laws. Netflix may share your data with its family of companies, service providers, and advertising partners. You have rights to access, correct, and delete your information, and can opt-out of certain marketing practices"
+nps_privacy_policy.txt,883,3.33,41.22,0.47,7.05,"This privacy policy explains how information is collected on the website. No personal information is collected unless you share it directly with us. However, we automatically collect certain details when you browse the site, which do not identify you personally. This includes your internet domain and IP address, the device and browser you used, the date and time of your visit, the pages you viewed, and referring website addresses.
+
+Cookies are used to enhance your browsing experience. Session cookies are temporary and disappear after closing your browser, while persistent cookies remain longer on your device. These cookies help with site navigation, remember your preferences, and provide anonymous data about visitor demographics, such as age and gender, using tools like Google. 
+
+If you send an email, we may use your personal information to respond or improve our services but do not share it with outside organizations except in rare cases. The website also contains links to other sites, which have their own privacy policies. You can manage cookie settings in your browser if you prefer not to have them stored."
+pinterest_privacy_policy.txt,7797,29.42,35.08,0.46,8.35,"Pinterest's privacy policy explains how it collects and uses personal data from users. If you're a Pinterest user, they collect various types of information. This includes account details like your name, email, birthday, and interests, as well as content you upload or save like Pins and photos. Pinterest also gathers technical data about your device, location, and your activity on their services. This data helps them provide personalized content and ads and keep the service safe.
+
+Information is collected both directly from users and through partners, such as advertisers or third-party platforms. Pinterest uses this data to enhance user experience, improve advertising relevance, and monitor site safety. They can share your information with advertisers and other companies that help with data processing. User controls and privacy settings allow individuals to manage how their data is used, including opting out of targeted advertising. 
+
+If you have privacy concerns, you have rights to access, correct, or delete your data, depending on your location. Pinterest holds information only as long as necessary and takes steps to secure it. Changes to the policy may happen, and users will be informed accordingly."
+reddit_privacy_policy.txt,7849,29.62,24.18,0.43,8.15,"Reddit's privacy policy explains how they collect, use, and share information from users. They gather data like your username, email address, and interaction logs when you use their services, which include their website and mobile app. You can browse Reddit without an account, and they do not require real names or precise location data. 
+
+Information can be public, such as posts and comments, but they also collect private messages and feedback. Reddit uses the data primarily to enhance user experience, improve services, and for advertising purposes. They do not sell personal data to third parties.
+
+Reddit's users have rights over their data, such as requesting a copy, correcting, or deleting their information. The policy applies globally, with specific rights outlined for users in the EU, UK, California, and Brazil. If you connect Reddit with third-party services, information may be shared according to user permissions. Reddit protects user data through security measures and stores information as needed. Users are encouraged to review the policy regularly for updates."
+red_cross_privacy_policy.txt,1823,6.88,17.01,0.41,7.84,"The American Red Cross (Red Cross) cares about your privacy when you participate in their activities like donating blood, volunteering, or making donations. They collect various types of personal information to improve your experience and manage their services. This includes contact details (name, address, email), background data (age, health information, employment), financial details (payment method for donations), and device information (IP address, device type). They may also gather information stored on your device and obtain data from third-party sources like social media.
+
+The Red Cross uses your information to manage your relationship with them, process donations, verify identities, prevent fraud, communicate with you, and improve their programs. They generally do not sell or share your personal data with third parties, except for limited circumstances like working with trusted partners to manage donor information.
+
+You can opt-out of sharing your data or receiving communications at any time. The Red Cross takes various security measures to protect your information but acknowledges that no system is completely secure. They also prioritize children’s privacy and require parental consent for anyone under 13. If you have questions or concerns about your privacy, you can contact them directly."
+reuters_privacy_policy.txt,9881,37.29,9.01,0.4,8.66,"Thomson Reuters values your privacy and aims to handle your personal information carefully. They collect personal data from various sources, including customers, users, third-party partners, and individuals interacting with their services, which include their website and apps. Data collected includes your name and contact details, account info, security details, payment information, user-generated content, device info, usage data, location, demographic information, recordings, and identifiers like social security numbers. Thomson Reuters uses this information to fulfill contracts, improve services, conduct marketing, ensure security, and manage operations. They may share your data with affiliates, service providers, government agencies, and for marketing purposes. Data may be stored globally, including in the U.S., and while they take security seriously, complete protection cannot be guaranteed. Personal data retention is based on legal and operational needs. You have rights regarding your data such as access, correction, deletion, and opting out of marketing. If you have questions or want to exercise your rights, contact them via email or through their rights portal. This privacy policy applies mainly to customers and users, not employees."
+sierra_club_privacy_policy.txt,3588,13.54,25.94,0.45,8.06,"The Sierra Club collects both personal and non-personal information when you use their websites and services. Personal information includes details that can identify you, such as your name, email address, phone number, and mailing address, which you provide when signing up, placing orders, or participating in activities. They also may collect additional information like age, gender, and fitness information for specific activities. Non-personal information includes general usage data, demographics, and browser activity, which helps them understand how users interact with the site.
+
+Data can be collected through their own sites and through social media interactions. Third parties, such as Google and Salesforce, may also gather information for services like analytics and email campaigns. The Sierra Club may share your data with these partners and may exchange membership information with other organizations.
+
+Your data helps improve the user experience and may be used for marketing and communications. You can manage your data preferences, opt-out of marketing communications, and request your information through their contact methods. While they strive to protect your information, no online transmission is completely secure. If under 13, you should not share personal information without parental consent."
+spotify_privacy_policy.txt,6509,24.56,36.97,0.43,8.1,"Spotify USA Inc. collects personal data from U.S. residents who use its streaming services, including music and podcasts. The types of data collected include User Data (like your name, email, password, and phone number), Usage Data (details on how you interact with Spotify), Technical Data (device information and cookies), voice recordings if you use voice features, and payment information if you make purchases. Data is also obtained from third parties like social media platforms and payment partners.
+
+Users have rights over their data, including accessing it, requesting corrections, and deleting it. Spotify uses this data to improve services, personalize experiences, and for marketing purposes. Some information may be shared with other users, service providers, advertisers, and legal authorities. Data is retained as long as necessary for service provision, legal obligations, and business purposes.
+
+Children under the age limit are not allowed to use standard accounts. The policy also addresses data security, third-party links, and users can contact Spotify for privacy concerns. If significant changes are made to the policy, users will be notified."
+stack_overflow_privacy_policy.txt,8332,31.44,29.01,0.46,8.36,"Stack Overflow, owned by Stack Exchange, Inc., collects various personal data when you use its network, including your name, email, username, IP address, device information, and interaction data on its sites and apps. This data is mainly used to provide services, enhance user experience, offer customer support, and conduct analytics. 
+
+Stack Overflow does not sell your personal information. Your data might be shared with affiliated companies, service providers, and advertisers for specific purposes such as processing payments or improving services. They may also use third-party analytics and advertising partners like Google and Microsoft but will seek your consent where required.
+
+The platform maintains certain user data for operational purposes and complies with regulations like the California Consumer Privacy Act. Users have rights to access, modify, or delete their personal information and can manage marketing consent through their account settings.
+
+If you have specific interactions, like job applications or use of private networks, different privacy notices may apply. For inquiries or to exercise your rights, you can contact Stack Overflow via privacy@stackoverflow.com."
+taco_bell_privacy_policy.txt,7899,29.81,24.5,0.45,8.47,"Yum! Brands, Inc. and its subsidiaries collect various personal information when you interact with their websites, apps, or restaurants. They gather this information directly, such as names, email addresses, payment details, and feedback, especially during orders or customer service interactions. They may also collect data automatically through tracking technologies like cookies tracking usage and location data if you use mobile services. Third-party partners, including marketing and analytics firms, may receive your information for advertising purposes.
+
+Yum! Brands can share your data with their franchisees, promotional partners, and for legal reasons. Independent franchisees might have different privacy practices. The company emphasizes that they are committed to protecting your data but might need to share it for business operations or legal compliance.
+
+You can control your data, such as opting out of marketing messages or adjusting privacy settings. The policy also stipulates that they do not target children under 16 and outline rights to access, modify, or delete your personal information depending on your location. Any changes to this policy will be communicated to users."
+tiktok_privacy_policy.txt,4209,15.88,26.9,0.45,8.19,"This Privacy Policy applies to TikTok services managed by TikTok USDS Joint Venture LLC. It describes how data is collected, used, and shared. The data collected includes: 
+
+1. Information you provide, like your account details (name, email, etc.), user content (videos, messages), location data, purchase history, and social contacts if you allow it.
+2. Automatically collected data, such as your usage activity, device information (IP address, operating system), location, and content metadata.
+3. Information from other sources like third-party services you connect with and advertisers.
+
+TikTok uses this data to operate its services, improve user experience, personalize content, conduct research, and comply with legal obligations. Your data may be shared with service providers, advertisers, and within TikTok’s corporate family. Depending on your privacy settings, some information might be visible to the public. TikTok ensures data security but may retain information for as long as necessary. Users have rights over their data, including access, correction, and deletion requests. Children’s data is treated specially, adhering to laws protecting minors. For more information about managing your account or privacy settings, TikTok offers accessible options in the app."
+tumblr_privacy_policy.txt,6926,26.14,39.98,0.5,8.27,"Tumblr, Inc. takes your privacy seriously and collects various types of information when you use its services, including the website and mobile apps. The data collected includes:
+
+1. Account Information: such as username, password, age, and email address, which is used for account management and personalization.
+2. User Content: content you post is generally public and can be viewed and shared by anyone.
+3. Email Communications: you may receive administrative emails regarding your account.
+4. Third-Party Service Information: if you link accounts from other services, they might share information like your gender with Tumblr.
+5. Usage Data: information about how you interact with the site, including IP address and the type of device used.
+6. Financial Information: if you make purchases, payment details (not stored by Tumblr but by the payment processor) will be collected.
+7. Location Data: general location data may be obtained via your IP address.
+
+Tumblr may share this information with its parent company, Automattic, and third-party partners for various purposes, including ad personalization, product improvement, and in response to legal requests. You have options for managing your data, including accessing or deleting it, and you should be cautious about what you publicly share, as it"
+urban_outfitters_privacy_policy.txt,2226,8.4,38.38,0.43,7.49,"We care about your privacy and the safety of your data. This policy explains what data we collect, how we use it, and who we share it with. We gather data when you share it with us, shop with us, or interact with our partners. The data we collect includes:
+
+1. Identifiers: Your name, email, address, and phone number. Collected when you order or sign up.
+2. Personal characteristics: Your age, gender, and clothing size. Collected when you order or create an account.
+3. Commercial information: Payment details, purchase history, and interests. Collected from your orders and browsing activity.
+4. Internet activity: Your IP address, location, and browsing history. Collected when you use our website and apps.
+5. Multimedia data: Images and videos you post or share. Collected from your social media interactions.
+6. Educational and employment info: Collected if you provide it to us.
+7. Communication records: Emails and chat logs when you reach out to us.
+
+We may share your data with our affiliates, service providers, and some third parties to operate our business. We take steps to protect your data and comply with laws. We do not collect data from children under "
+walmart_privacy_policy.txt,7224,27.26,27.14,0.43,8.39,"Walmart collects a variety of personal information which includes your name, contact details, and addresses; device identifiers like IP addresses and cookies; internet activity data such as your browsing patterns; purchase history; demographic information; financial details like credit card numbers; biometric information; and location data. This information can be collected directly from you during transactions, through online interactions, chatbots, and mobile apps, or obtained from third parties like partners and vendors.
+
+Walmart uses this information to enhance your shopping experience, provide customer service, process transactions, and conduct advertising. They may share your data with affiliated companies and third-party vendors for business operations, advertising, and marketing. 
+
+Walmart aims to protect your data with reasonable security measures and does not knowingly collect personal information from children under 13. 
+
+You have rights regarding your data, including accessing, correcting, or deleting it; opting out of certain uses; and controlling marketing communications. Walmart retains your data only as long as necessary and has specific procedures for handling privacy requests. For more information, you can contact Walmart’s privacy office or visit their privacy settings online."
+weather_privacy_policy.txt,13893,52.43,26.69,0.42,8.52,"The Weather Company collects various types of personal data through its services, which include websites and mobile apps like The Weather Channel and Weather Underground. The data collected includes your IP address, device information, location data (with your consent), preferences, interests, and any activities or travel plans you share. They also gather data when you view content, comment, create an account, or interact with notifications.
+
+The data is used to provide weather forecasts, personalized alerts, targeted advertising, and improve services. Third parties like analytics and advertising vendors may access certain data to deliver ads and analyze user behavior. If you connect personal weather stations or air quality sensors, your local data is also collected.
+
+You can manage your data preferences, opt out of targeted advertising, and request deletion or correction of your data through settings in the apps or websites. The policy applies differently depending on your location, particularly for users in California or the EU. Data may be stored internationally, and your information is protected, though some sharing may occur due to legal requirements or business operations."
+zoom_privacy_policy.txt,7853,29.63,16.51,0.41,8.34,"This Privacy Policy outlines the personal data collected by Zoom Communications, Inc. when you use their services, such as meetings, webinars, and messaging. The data collected includes:
+
+1. Account Information: Administrator details, billing info, and account settings.
+2. Profile and Participant Information: Name, email, phone number, and job details from users and participants.
+3. Contact Information: Data used for contact lists and invitations.
+4. Settings: User preferences about zoom features.
+5. Registration Information: Input during event registrations.
+6. Device Information: Details about the devices used, including IP addresses.
+7. Content from Meetings: Audio, video, chat messages, and other collaboration-related information.
+8. Usage Information: Activity metrics like meeting attendance and feature interaction.
+9. Communication Information: Interactions with Zoom support and feedback.
+10. Third-Party Data: Information from services integrated with Zoom.
+
+Zoom uses this data to provide services, communicate with users, ensure security, and for marketing. While they share data with third parties for services and support, they do not sell your data. Users have rights to access, correct, or delete their data based on applicable laws."
