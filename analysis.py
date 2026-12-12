@@ -25,6 +25,7 @@ from pyAutoSummarizer.base import summarization
 
 # general ease of processing
 import re
+import os
 from math import log2
 
 # backend class with all reading/processing/etc functionality so we don't clutter up the dashboard
@@ -150,8 +151,12 @@ class P3Analysis:
         num_words = self.word_count(fulltext)
         return num_words / 265 # can modify to return seconds if you'd prefer
 
-    # function for extractive summarization
+    # function for summarization
     # reference: https://pypi.org/project/pyautosummarizer/
+    def summarize_generative(self, fulltext):
+        s = summarization(fulltext, stop_words=['en'], lowercase=True, rmv_accents=True, rmv_special_chars=True, rmv_numbers=False)
+        gen_sum = s.summ_abst_chatgpt(api_key = os.getenv("OPENAI_API_KEY"), query = 'Summarize the following privacy policy in plain, easy-to understand English plaintext. Clearly state what all data is being collected and by whom.', model = 'gpt-4o-mini')
+        return gen_sum
 
 # main method to test
 if __name__ == "__main__":
@@ -163,4 +168,4 @@ if __name__ == "__main__":
     print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
     print(f"Stopword Percentage: {round(analysis.calculate_stopword_proportion(my_fulltext), 2) * 100}%")
     print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
-    print(f"Summary: {analysis.summarize_extractive(my_fulltext)}")
+    print(f"Summary: {analysis.summarize_generative(my_fulltext)}")
