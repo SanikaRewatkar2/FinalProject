@@ -155,7 +155,7 @@ class P3Analysis:
     # reference: https://pypi.org/project/pyautosummarizer/
     def summarize_generative(self, fulltext):
         s = summarization(fulltext, stop_words=['en'], lowercase=True, rmv_accents=True, rmv_special_chars=True, rmv_numbers=False)
-        gen_sum = s.summ_abst_chatgpt(api_key = os.getenv("OPENAI_API_KEY"), query = 'Summarize the following privacy policy in plain, easy-to understand English plaintext. Clearly state what all data is being collected and by whom.', model = 'gpt-4o-mini')
+        gen_sum = s.summ_abst_chatgpt(api_key = os.getenv("OPENAI_API_KEY"), query = 'Summarize the following privacy policy in easy-to understand English. Clearly state what all data is being collected and by whom. The final summary should be formatted in plaintext, with no markdown formatting (headers, bolding, italics, etc) or emojis.', model = 'gpt-4o-mini')
         return gen_sum
 
 # main method to test
