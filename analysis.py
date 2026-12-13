@@ -38,7 +38,7 @@ from math import log2
 class P3Analysis:
     # function to scrape privacy policy text from web - source is https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/
     # and also https://realpython.com/beautiful-soup-web-scraper-python/
-    def scrape_static_test(self, my_url) -> str:
+    def scrape_policy_url(self, my_url) -> str:
         #Renders a dynamic webpage using headless Chrome (Selenium) and extracts clean privacy policy text using BeautifulSoup
 
         #requests.get() only fetched raw static HTML and gets blocked
@@ -205,11 +205,30 @@ class P3Analysis:
 # main method to test
 if __name__ == "__main__":
     analysis = P3Analysis()
+
+    #JUST CHECKING TO SEE IF UPDATED WEBSCRAPING WORKS
+
     #print(analysis.scrape_static_test("https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/"))
     my_fulltext = analysis.get_full_text_from_file("./experiments/privacy_policies/walmart_privacy_policy.txt") # just set up to test for testing reasons
-    print(f"Word Count: {analysis.word_count(my_fulltext)} words")
-    print(f"Time to Read: {round(analysis.time_to_read(my_fulltext), 2)} mins")
-    print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
-    print(f"Stopword Percentage: {round(analysis.calculate_stopword_proportion(my_fulltext), 2) * 100}%")
-    print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
-    print(f"Summary: {analysis.summarize_generative(my_fulltext)}")
+
+    # 2. Test your new dynamic scraper on 2-3 real privacy policy URLs
+    test_urls = [
+        "https://www.urbanoutfitters.com/help/privacy-policy",
+        "https://www.github.com/site/privacy",
+        "https://policies.google.com/privacy"
+    ]
+
+    for url in test_urls:
+        print(f"\n--- Testing URL: {url} ---")
+        scraped = analysis.scrape_policy_url(url)
+        print(f"Scraped Word Count: {analysis.word_count(scraped)}")
+        print(f"Readability: {round(analysis.fk_readability(scraped), 2)}")
+        print(f"Entropy: {round(analysis.shannon_entropy(scraped), 2)}")
+        print(f"Preview (first 300 chars): {scraped[:300]}...")
+
+    #print(f"Word Count: {analysis.word_count(my_fulltext)} words")
+    #print(f"Time to Read: {round(analysis.time_to_read(my_fulltext), 2)} mins")
+    #print(f"Readability: {round(analysis.fk_readability(my_fulltext), 2)} out of 100")
+    #print(f"Stopword Percentage: {round(analysis.calculate_stopword_proportion(my_fulltext), 2) * 100}%")
+    #print(f"Scope of Information: {round(analysis.shannon_entropy(my_fulltext),2)}")
+    #print(f"Summary: {analysis.summarize_generative(my_fulltext)}")
