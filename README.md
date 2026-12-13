@@ -64,7 +64,7 @@ Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy poli
 - **eda_policy_data.csv:** txt file that contains 5-number summaries for metrics of all privacy policies in **experiments\privacy_policies**, as well as correlations for metrics. Used as baselines for metrics gathered from running dashboard. Created by running **eda.py**.
 - **dashboard.py:** Streamlit web application featuring a two-tab interface:
     - **Analyze a Policy Live:** Scrapes a privacy policy from a live URL (or accepts pasted raw text as a fallback for bot-protected sites), computes the five linguistic metrics benchmarked against the 30-policy dataset quartiles, plots the policy on an interactive Altair scatter chart, and generates a plain-English summary via `gpt-4o-mini`.
-    - **30-Policy EDA Explorer:** Displays aggregate baseline medians/ranges across the 30 pre-analyzed policies, lets users inspect individual company metrics and summaries, and highlights the selected policy on both an interactive Altair scatter chart and a sortable metrics table.
+    - **Policy Trend Explorer:** Displays aggregate baseline medians/ranges across the 30 pre-analyzed policies, lets users inspect individual company metrics and summaries, and highlights the selected policy on both an interactive Altair scatter chart and a sortable metrics table.
 
 ## Activating Dashboard:
 With your virtual environment activated and `.env` configured, launch the Streamlit dashboard locally by running:
