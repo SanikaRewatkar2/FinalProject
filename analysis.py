@@ -3,6 +3,12 @@
 # for beautifulsoup https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/
 import requests
 from bs4 import BeautifulSoup
+# for selenium: https://www.geeksforgeeks.org/python/selenium-python-introduction-and-installation/
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+import time
 
 # NLP stuff
 # my source is https://www.geeksforgeeks.org/nlp/nltk-tutorial/
@@ -32,20 +38,58 @@ from math import log2
 class P3Analysis:
     # function to scrape privacy policy text from web - source is https://www.geeksforgeeks.org/python/implementing-web-scraping-python-beautiful-soup/
     # and also https://realpython.com/beautiful-soup-web-scraper-python/
-    def scrape_static_test(self, my_url):
-        response = requests.get(my_url) # get text
-        scraped_html = BeautifulSoup(response.content, "html.parser")
-        # print(scraped_html)
-        #allcontent = scraped_html.find("body").find("article").find_all(class_=re.compile(r"content"))
-        only_text_html = scraped_html.find("body").find_all("p")
-        # ok now get just the text not html
-        alltext = ""
-        #for content in allcontent:
-            #only_text_html = content.find_all(["h1", "h2", "h3", "h4", "p", "ul", "ol", "li", "th", "td"]) # thank you to https://stackoverflow.com/questions/20648660/python-beautifulsoup-give-multiple-tags-to-findall
-        #    only_text_html = content.find_all("p") # mini that only gets paragraph text even though I know that's not all relevant content on a page aaa
-        for element in only_text_html:
-            alltext = alltext + element.text + " "
-        return alltext
+    def scrape_static_test(self, my_url) -> str:
+        #Renders a dynamic webpage using headless Chrome (Selenium) and extracts clean privacy policy text using BeautifulSoup
+
+        #requests.get() only fetched raw static HTML and gets blocked
+        #selenium instead launches a real chrome browser capable of runnign Javascript
+        chrome_options = Options()
+        chrome_options.add_argument("--headless=new") #runs invisibly in the background
+        chrome_options.add_argument("--disable-gpu") #prvents GPU rendering issues in headless mode
+        chrome_options.add_argument("--no-sandbox") #stability flag for many OS environments
+        chrome_options.add_argument(
+            "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+        )
+        #spoof a standard macOS chrome user agent so that websites dont flag us as python bot
+
+        #automatically downloaded and matched right Chrome diriver with webdriver mananger
+        driver = webdriver.Chrome(
+            service=Service(ChromeDriverManager().install()),
+            options=chrome_options
+        )
+
+        try:
+            driver.get(my_url) #rendering the dynamic webpage
+            time.sleep(3)  # Allow dynamic JS content to finish rendering
+            page_html = driver.page_source #now grabbing the fully rendered HTML after Javascript execution finishes
+        finally:
+            driver.quit()
+
+        #NOW WE PARSE AND CLEAN WITH BEATIFULSOUP
+        #using beautifulsoup to extract policy text from rendered HTML
+        soup = BeautifulSoup(page_html, "html.parser")
+
+        #remove navigation, headers, footers, and scripts (non-policy boilerplate stuff)
+        for noisy_tag in soup(["script", "style", "nav", "header", "footer", "aside", "noscript"]):
+            noisy_tag.decompose() #we dont want navigation links to screw metric data
+
+        #now focusing on primary content container if sire uses semantic HTML
+        container = soup.find("main") or soup.find("article") or soup.body
+        if not container: #else fall back on to the full <body>
+            return ""
+
+        #unlike scrape_static_test (which only grabbed <p> tags), we extract headings, paragraphs, bullet lists, and table cells—where privacy policies list data categories and third-party sharing disclosures
+        elements = container.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "th", "td"])
+
+        #collapse extra whitespace/newlines inside each HTML element into clean single spaces
+        lines = [re.sub(r"\s+", " ", el.get_text(" ", strip=True)) for el in elements]
+
+        #filter out tiny 1-2 word UI remnants (short menu/button fragments like "Back to top", "Print") so they don'tartificially shorten average sentence length in fk_readability()
+        cleaned_lines = [line for line in lines if len(line.split()) >= 3]
+
+        #collapse extra whitespace/newlines inside each HTML element into clean single spaces
+        return "\n\n".join(cleaned_lines)
 
     # function to extract fulltext of privacy policy from uploaded files (for testing purposes)
     def get_full_text_from_file(self, filepath):
