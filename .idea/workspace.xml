@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="701db9e8-3674-40d1-9fce-6c416d0c3511" name="Changes" comment="#yeah can't do anything about the urban thing because they probably use antibot firewalls.CAPTCHAs but did add guards against ZeroDivsionErrors">
-      <change afterPath="$PROJECT_DIR$/dashboard.py" afterDir="false" />
+    <list default="true" id="701db9e8-3674-40d1-9fce-6c416d0c3511" name="Changes" comment="added more details and fix some stuff with the 30 policy">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,13 +99,31 @@
       <option name="project" value="LOCAL" />
       <updated>1797189791325</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="made website, still going to add details">
+      <option name="closed" value="true" />
+      <created>1797195706130</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1797195706130</updated>
+    </task>
+    <task id="LOCAL-00006" summary="added more details and fix some stuff with the 30 policy">
+      <option name="closed" value="true" />
+      <created>1797196785846</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1797196785846</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="lowkey changed all of scrape_static_test and included selenium to hopefully work better" />
     <MESSAGE value="tested new scrape_policy_url function but didnt work on on urban outfitters" />
     <MESSAGE value="#yeah can't do anything about the urban thing because they probably use antibot firewalls.CAPTCHAs but did add guards against ZeroDivsionErrors" />
-    <option name="LAST_COMMIT_MESSAGE" value="#yeah can't do anything about the urban thing because they probably use antibot firewalls.CAPTCHAs but did add guards against ZeroDivsionErrors" />
+    <MESSAGE value="made website, still going to add details" />
+    <MESSAGE value="added more details and fix some stuff with the 30 policy" />
+    <option name="LAST_COMMIT_MESSAGE" value="added more details and fix some stuff with the 30 policy" />
   </component>
 </project>

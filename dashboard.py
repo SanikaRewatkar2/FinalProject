@@ -28,15 +28,75 @@ def load_eda_data() -> pd.DataFrame:
 
 
 def get_quartile_benchmark(value: float, series: pd.Series, higher_is_better: bool = True) -> str:
-    #Compares a live policy's metric against the 25th, 50th (median), and 75th percentiles of the 30-policy EDA baseline dataset.
-    #so that user has a rough placement of the specfic metric
+    # Compares a live policy's metric against the 25th, 50th (median), and 75th percentiles
     q1, median, q3 = series.quantile([0.25, 0.50, 0.75])
     if value >= q3:
-        return "Top 25% (More readable than most)" if higher_is_better else "Top 25% (Higher than 75% of policies)"
+        return "Top 25% (Easier)" if higher_is_better else "Top 25% (High)"
     elif value <= q1:
-        return "Bottom 25% (Harder to read than most)" if higher_is_better else "Bottom 25% (Lower than 75% of policies)"
-    return f"Typical (Median: {round(median, 2)})"
+        return "Bottom 25% (Harder)" if higher_is_better else "Bottom 25% (Low)"
+    return f"Typical (Med: {round(median, 2)})"
 
+def render_comparison_chart(baseline_df: pd.DataFrame, highlight_df: pd.DataFrame, highlight_label: str):
+
+    #Renders the 30-policy scatter plot (Word Count vs. Entropy, colored by Readability) with a highlighted, black-outlined dot and bold label for the target policy.
+    chart_base_df = baseline_df.copy()
+    if "Company" not in chart_base_df.columns:
+        chart_base_df["Company"] = chart_base_df["Filename"].apply(
+            lambda fn: fn.replace("_privacy_policy.txt", "").replace("_", " ").title()
+        )
+
+    readability_color = alt.Color(
+        "Readability:Q",
+        scale=alt.Scale(scheme="viridis"),
+        legend=alt.Legend(orient="bottom", title="Readability (0-100)", gradientLength=300)
+    )
+
+    base_points = (
+        alt.Chart(chart_base_df)
+        .mark_circle(size=95, opacity=0.85)
+        .encode(
+            x=alt.X("Word Count:Q", title="Word Count"),
+            y=alt.Y("Entropy:Q", title="Scope of Information (Shannon Entropy)", scale=alt.Scale(zero=False)),
+            color=readability_color,
+            tooltip=[
+                alt.Tooltip("Company:N", title="Company"),
+                alt.Tooltip("Word Count:Q", format=","),
+                alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
+                alt.Tooltip("Readability:Q", title="Readability (0-100)"),
+                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+            ]
+        )
+    )
+
+    highlight_ring = (
+        alt.Chart(highlight_df)
+        .mark_point(size=380, filled=True, stroke="black", strokeWidth=3)
+        .encode(
+            x="Word Count:Q",
+            y=alt.Y("Entropy:Q", scale=alt.Scale(zero=False)),
+            color=readability_color,
+            tooltip=[
+                alt.Tooltip("Company:N", title="Analyzed Policy"),
+                alt.Tooltip("Word Count:Q", format=","),
+                alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
+                alt.Tooltip("Readability:Q", title="Readability (0-100)"),
+                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+            ]
+        )
+    )
+
+    selected_text = (
+        alt.Chart(highlight_df)
+        .mark_text(dy=-18, fontWeight="bold", fontSize=13, color="black")
+        .encode(
+            x="Word Count:Q",
+            y=alt.Y("Entropy:Q", scale=alt.Scale(zero=False)),
+            text="Company:N"
+        )
+    )
+
+    combined_chart = (base_points + highlight_ring + selected_text).resolve_scale(color="shared")
+    st.altair_chart(combined_chart, use_container_width=True)
 
 analyzer = load_analyzer()
 eda_df = load_eda_data()
@@ -151,6 +211,19 @@ with tab_live:
             "Scope of Info (Entropy)",
             f"{entropy}",
             get_quartile_benchmark(entropy, eda_df["Entropy"], higher_is_better=False)
+        )
+
+        st.subheader("Where This Policy Stands vs. 30 Baseline Companies")
+        live_point_df = pd.DataFrame([{
+            "Company": "Live Policy",
+            "Word Count": wc,
+            "Time To Read": ttr,
+            "Readability": readability,
+            "Entropy": entropy
+        }])
+        render_comparison_chart(eda_df, live_point_df, "Live Policy (Analyzed)")
+        st.caption(
+            "The bold, black-outlined dot shows your live policy plotted against the 30 baseline companies."
         )
 
         st.subheader("The Facts — Plain-English Summary")
