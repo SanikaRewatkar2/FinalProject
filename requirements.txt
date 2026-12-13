@@ -1,8 +1,5 @@
 requests
 nltk
-transformers
-torch
-sentencepiece
 beautifulsoup4
 selenium
 webdriver-manager

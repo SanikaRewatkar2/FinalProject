@@ -120,7 +120,7 @@ if "live_source_label" not in st.session_state:
 # --- HEADER ---
 st.title("Privacy Policy Parser (P3) 🔍")
 st.caption(
-    "CS 4501 - Privacy in the Internet Age: Translating dense privacy policies into quantitative stats and plain English facts."
+    "CS 4501 — Privacy in the Internet Age: Translating dense privacy policies into quantitative stats and plain English facts."
 )
 
 # --- TWO-TAB LAYOUT ---
@@ -160,7 +160,7 @@ with tab_live:
                             st.session_state.live_source_label = url_input.strip()
                             st.session_state.live_summary = ""  # Reset summary for new policy
                     except Exception as e:
-                        st.error(f"Scraping failed, try pasting policy text instead: {e}")
+                        st.error(f"Scraping failed, try pasting policy text instead — {e}")
     else:
         pasted_text = st.text_area(
             "Paste Full Privacy Policy Text:",
@@ -376,3 +376,7 @@ with tab_eda:
             use_container_width=True,
             hide_index=True
         )
+
+    # add footer: source is https://docs.streamlit.io/develop/api-reference/layout/st.bottom
+    with st.bottom:
+        st.caption("© 2026 Sanika Rewatkar and Asmi Kansagra")
