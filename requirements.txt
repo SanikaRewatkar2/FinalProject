@@ -9,3 +9,5 @@ webdriver-manager
 spacy
 textstat
 pyAutoSummarizer
+streamlit
+pandas
