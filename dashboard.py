@@ -121,10 +121,10 @@ if "live_source_label" not in st.session_state:
 
 
 # --- BANNER IMAGE --- source is https://docs.streamlit.io/develop/api-reference/media/st.image
-st.image("purple_squares.png", width="stretch")
+st.image("red_squares.png", width="stretch")
 
 # --- HEADER ---
-st.title("Privacy Policy Parser (P3) 🔍")
+st.title("Privacy Policy Parser (P3)")
 st.caption(
     "CS 4501 — Privacy in the Internet Age: Translating dense privacy policies into quantitative stats and plain English facts."
 )
