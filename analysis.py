@@ -47,6 +47,10 @@ class P3Analysis:
         chrome_options.add_argument("--headless=new") #runs invisibly in the background
         chrome_options.add_argument("--disable-gpu") #prvents GPU rendering issues in headless mode
         chrome_options.add_argument("--no-sandbox") #stability flag for many OS environments
+        #hiding Selenium automation flags so sites don't immediately serve a blank bot-block page
+        chrome_options.add_argument("--disable-blink-features=AutomationControlled")
+        chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+        chrome_options.add_experimental_option("useAutomationExtension", False)
         chrome_options.add_argument(
             "user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
             "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
@@ -61,7 +65,7 @@ class P3Analysis:
 
         try:
             driver.get(my_url) #rendering the dynamic webpage
-            time.sleep(3)  # Allow dynamic JS content to finish rendering
+            time.sleep(4)  # Allow dynamic JS content to finish rendering- added a second
             page_html = driver.page_source #now grabbing the fully rendered HTML after Javascript execution finishes
         finally:
             driver.quit()
@@ -74,13 +78,13 @@ class P3Analysis:
         for noisy_tag in soup(["script", "style", "nav", "header", "footer", "aside", "noscript"]):
             noisy_tag.decompose() #we dont want navigation links to screw metric data
 
-        #now focusing on primary content container if sire uses semantic HTML
-        container = soup.find("main") or soup.find("article") or soup.body
-        if not container: #else fall back on to the full <body>
+        #search the entire cleaned <body> rather than stopping at an empty <main> wrapper
+        body = soup.body
+        if not body:
             return ""
 
         #unlike scrape_static_test (which only grabbed <p> tags), we extract headings, paragraphs, bullet lists, and table cells—where privacy policies list data categories and third-party sharing disclosures
-        elements = container.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "th", "td"])
+        elements = body.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "th", "td"])
 
         #collapse extra whitespace/newlines inside each HTML element into clean single spaces
         lines = [re.sub(r"\s+", " ", el.get_text(" ", strip=True)) for el in elements]
@@ -129,6 +133,8 @@ class P3Analysis:
         # now cleanup and filter: sources are: https://www.geeksforgeeks.org/nlp/removing-stop-words-nltk-python/ and https://www.geeksforgeeks.org/nlp/how-to-remove-punctuations-in-nltk/
         word_count = len(fulltext_tokens) # get the full word count
         # count stopwords
+        if word_count == 0:
+            return 0.0 #also to avoid ZeroDivisionError
         stop_words = set(stopwords.words("english"))
         stopword_count = 0
         for word in fulltext_tokens:
@@ -185,6 +191,8 @@ class P3Analysis:
         num_words = self.word_count(fulltext) # get the total number of words
         doc = nlp(fulltext) # setup spacy doc
         num_sentences = len(list(doc.sents)) # get total num sentences
+        if num_words == 0 or num_sentences ==0:
+            return 0.0 #so that its doesnt crash with ZeroDivisionError
         num_syllables = textstatistics().syllable_count(fulltext) # get total num syllables
         return (206.835 - (1.015*(float(num_words/num_sentences))) - (84.6*(float(num_syllables/num_words))))
 
@@ -221,7 +229,11 @@ if __name__ == "__main__":
     for url in test_urls:
         print(f"\n--- Testing URL: {url} ---")
         scraped = analysis.scrape_policy_url(url)
-        print(f"Scraped Word Count: {analysis.word_count(scraped)}")
+        wc = analysis.word_count(scraped)
+        print(f"Scraped Word Count: {wc}")
+        if wc == 0:
+            print("Blocked or empty page (0 words returned). Moving to next URL...")
+            continue
         print(f"Readability: {round(analysis.fk_readability(scraped), 2)}")
         print(f"Entropy: {round(analysis.shannon_entropy(scraped), 2)}")
         print(f"Preview (first 300 chars): {scraped[:300]}...")

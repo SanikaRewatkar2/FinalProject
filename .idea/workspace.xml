@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="701db9e8-3674-40d1-9fce-6c416d0c3511" name="Changes" comment="lowkey changed all of scrape_static_test and included selenium to hopefully work better">
+    <list default="true" id="701db9e8-3674-40d1-9fce-6c416d0c3511" name="Changes" comment="tested new scrape_policy_url function but didnt work on on urban outfitters">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/analysis.py" beforeDir="false" afterPath="$PROJECT_DIR$/analysis.py" afterDir="false" />
     </list>
@@ -76,11 +76,20 @@
       <option name="project" value="LOCAL" />
       <updated>1797186830589</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="tested new scrape_policy_url function but didnt work on on urban outfitters">
+      <option name="closed" value="true" />
+      <created>1797188855132</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1797188855132</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="lowkey changed all of scrape_static_test and included selenium to hopefully work better" />
-    <option name="LAST_COMMIT_MESSAGE" value="lowkey changed all of scrape_static_test and included selenium to hopefully work better" />
+    <MESSAGE value="tested new scrape_policy_url function but didnt work on on urban outfitters" />
+    <option name="LAST_COMMIT_MESSAGE" value="tested new scrape_policy_url function but didnt work on on urban outfitters" />
   </component>
 </project>
