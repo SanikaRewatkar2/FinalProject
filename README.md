@@ -8,6 +8,9 @@ First, start your virtual environment. Once your environment has been created, e
 Then, download en_core_web_sm by entering the subsequent line into your terminal. This will ensure that spaCy, the module used for readability calculation, runs properly.
 > python -m spacy download en_core_web_sm
 
+Then, download the required NLTK tokenizers and corpora by running the following command in your terminal:
+> python -c "import nltk; nltk.download(['punkt', 'punkt_tab', 'stopwords', 'wordnet', 'omw-1.4', 'averaged_perceptron_tagger_eng'])"
+
 Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy policies into plain english. Configure a .env file with the following included.
 > OPENAI_API_KEY = your_api_key
 
@@ -43,7 +46,7 @@ Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy poli
     - Weather.com
     - Zoom
 - **analysis.py:** Contains the business logic that powers our dashboard in a class called *P3Analysis*, as well as a main method for testing. The methods included in this class are described below.
-    - **webscraping function:** describe webscraping function.
+    - **scrape_policy_url(my_url):** given a privacy policy URL as a string, launches a headless Google Chrome browser via Selenium to render dynamic JavaScript content, strips navigation/boilerplate tags (`<nav>`, `<header>`, `<footer>`, `<script>`, `<style>`, `<aside>`, `<noscript>`) using BeautifulSoup, and returns clean policy text across headings, paragraphs, lists, and tables (`h1`–`h6`, `p`, `li`, `th`, `td`).
     - **get_fulltext_from_file(filepath):** reads the full text of a privacy policy from a plaintext file.
     - **full_preprocess_text(fulltext):** given the full text of a policy as a string, return a tokenized array of the text with stopwords and punctuation removed.
     - **partial_preprocess_text(fulltext):** given the full text of a policy as a string, return a tokenized array of the text with punctuation removed.
@@ -58,7 +61,12 @@ Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy poli
 - **eda_policy_data.csv:** csv file that contains the metrics and summaries for all privacy policies in **experiments\privacy_policies**. Created by running **eda.py**.
 - **eda_results_per_policy.txt:** txt file that contains the metrics for all privacy policies in **experiments\privacy_policies**. Created by running **eda.py**.
 - **eda_policy_data.csv:** txt file that contains 5-number summaries for metrics of all privacy policies in **experiments\privacy_policies**, as well as correlations for metrics. Used as baselines for metrics gathered from running dashboard. Created by running **eda.py**.
-- **dashboard.py**: write this when we write the dashboard
+- **dashboard.py:** Streamlit web application featuring a two-tab interface:
+    - **Analyze a Policy Live:** Scrapes a privacy policy from a live URL (or accepts pasted raw text as a fallback for bot-protected sites), computes the five linguistic metrics benchmarked against the 30-policy dataset quartiles, plots the policy on an interactive Altair scatter chart, and generates a plain-English summary via `gpt-4o-mini`.
+    - **30-Policy EDA Explorer:** Displays aggregate baseline medians/ranges across the 30 pre-analyzed policies, lets users inspect individual company metrics and summaries, and highlights the selected policy on both an interactive Altair scatter chart and a sortable metrics table.
 
 # Activating Dashboard:
-Fill this section in once the dashboard is built.
+With your virtual environment activated and `.env` configured, launch the Streamlit dashboard locally by running:
+> streamlit run dashboard.py
+
+The application will open in your default browser at `http://localhost:8501`.
