@@ -1,8 +1,9 @@
-# Asmi_Kansagra(kzu9ts)
+
 import streamlit as st
 import pandas as pd
 from dotenv import load_dotenv
 from analysis import P3Analysis
+import altair as alt
 
 # Load OPENAI_API_KEY from .env so summarize_generative() can access it
 load_dotenv()
@@ -174,7 +175,7 @@ with tab_live:
 with tab_eda:
     st.subheader("Baseline Trends Across 30 Real Privacy Policies")
     st.markdown(
-        "Summary statistics pre-computed from across 30 major tech, retail, media, and government websites."
+        "Summary statistics pre-computed from `eda.py` across 30 major tech, retail, media, and government websites."
     )
 
     b1, b2, b3, b4 = st.columns(4)
@@ -202,14 +203,14 @@ with tab_eda:
     st.markdown("---")
     st.subheader("Inspect an Individual Policy from the Dataset")
 
-    # Format filenames into clean display names for the dropdown
-    display_map = {
-        fn.replace("_privacy_policy.txt", "").replace("_", " ").title(): fn
-        for fn in eda_df["Filename"]
-    }
-    selected_label = st.selectbox("Select a Website Policy:", sorted(display_map.keys()))
-    selected_filename = display_map[selected_label]
-    row = eda_df[eda_df["Filename"] == selected_filename].iloc[0]
+    # Add a clean Company display column to eda_df for tooltips, charts, and table display
+    eda_df = eda_df.copy()
+    eda_df["Company"] = eda_df["Filename"].apply(
+        lambda fn: fn.replace("_privacy_policy.txt", "").replace("_", " ").title()
+    )
+
+    selected_label = st.selectbox("Select a Website Policy:", sorted(eda_df["Company"].tolist()))
+    row = eda_df[eda_df["Company"] == selected_label].iloc[0]
 
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Word Count", f"{int(row['Word Count']):,}")
@@ -222,14 +223,82 @@ with tab_eda:
     st.success(row["Summary"])
 
     st.markdown("---")
-    st.subheader("Compare All 30 Policies")
-    st.scatter_chart(
-        eda_df,
-        x="Word Count",
-        y="Entropy",
-        color="Readability"
-    )
-    st.caption("Strong positive correlation (r = 0.78) between policy Word Count and Scope of Information (Shannon Entropy).")
+    st.subheader(f"Compare All 30 Policies (Highlighting: {selected_label})")
 
-    with st.expander("View Full 30-Policy Metrics Table"):
-        st.dataframe(eda_df.drop(columns=["Summary"]), use_container_width=True)
+    # Base layer: all 30 policies colored by the Readability gradient with rich hover tooltips
+    # Shared color scale with bottom gradient legend
+    readability_color = alt.Color(
+        "Readability:Q",
+        scale=alt.Scale(scheme="viridis"),
+        legend=alt.Legend(orient="bottom", title="Readability (0-100)", gradientLength=300)
+    )
+
+    # Base layer: all 30 policies colored by the Readability gradient with rich hover tooltips
+    base_points = (
+        alt.Chart(eda_df)
+        .mark_circle(size=95, opacity=0.85)
+        .encode(
+            x=alt.X("Word Count:Q", title="Word Count"),
+            y=alt.Y("Entropy:Q", title="Scope of Information (Shannon Entropy)", scale=alt.Scale(zero=False)),
+            color=readability_color,
+            tooltip=[
+                alt.Tooltip("Company:N", title="Company"),
+                alt.Tooltip("Word Count:Q", format=","),
+                alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
+                alt.Tooltip("Readability:Q", title="Readability (0-100)"),
+                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+            ]
+        )
+    )
+
+    # Highlight layer: enlarges the selected company's dot and adds a bold dark ring
+    selected_df = eda_df[eda_df["Company"] == selected_label]
+    highlight_ring = (
+        alt.Chart(selected_df)
+        .mark_point(size=360, filled=True, stroke="black", strokeWidth=3)
+        .encode(
+            x="Word Count:Q",
+            y=alt.Y("Entropy:Q", scale=alt.Scale(zero=False)),
+            color=readability_color,
+            tooltip=[
+                alt.Tooltip("Company:N", title="Selected Company"),
+                alt.Tooltip("Word Count:Q", format=","),
+                alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
+                alt.Tooltip("Readability:Q", title="Readability (0-100)"),
+                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+            ]
+        )
+    )
+
+    # Direct text label right above the selected dot
+    selected_text = (
+        alt.Chart(selected_df)
+        .mark_text(dy=-16, fontWeight="bold", fontSize=13, color="black")
+        .encode(
+            x="Word Count:Q",
+            y=alt.Y("Entropy:Q", scale=alt.Scale(zero=False)),
+            text="Company:N"
+        )
+    )
+
+    combined_chart = (base_points + highlight_ring + selected_text).resolve_scale(color="shared")
+    st.altair_chart(combined_chart, use_container_width=True)
+
+    st.caption(
+        f"Highlighted dot shows {selected_label}. Strong positive correlation (r = 0.78) between Word Count and Scope of Information (Entropy)."
+    )
+
+    with st.expander("View Full 30-Policy Metrics Table", expanded=True):
+        display_cols = ["Company", "Word Count", "Time To Read", "Readability", "Stopword Proportion", "Entropy"]
+        table_df = eda_df[display_cols].sort_values("Company").reset_index(drop=True)
+
+        def highlight_selected_row(r):
+            if r["Company"] == selected_label:
+                return ["background-color: #fff3cd; color: #000000; font-weight: bold"] * len(r)
+            return [""] * len(r)
+
+        st.dataframe(
+            table_df.style.apply(highlight_selected_row, axis=1),
+            use_container_width=True,
+            hide_index=True
+        )
