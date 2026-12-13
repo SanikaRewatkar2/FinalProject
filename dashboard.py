@@ -117,6 +117,9 @@ if "live_summary" not in st.session_state:
 if "live_source_label" not in st.session_state:
     st.session_state.live_source_label = ""
 
+# --- BANNER IMAGE ---
+st.image("stream.JPG", width="stretch")
+
 # --- HEADER ---
 st.title("Privacy Policy Parser (P3) 🔍")
 st.caption(
