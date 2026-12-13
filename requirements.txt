@@ -11,3 +11,5 @@ textstat
 pyAutoSummarizer
 streamlit
 pandas
+altair
+dotenv

@@ -47,6 +47,7 @@ Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy poli
     - Zoom
 - **analysis.py:** Contains the business logic that powers our dashboard in a class called *P3Analysis*, as well as a main method for testing. The methods included in this class are described below.
     - **scrape_policy_url(my_url):** given a privacy policy URL as a string, launches a headless Google Chrome browser via Selenium to render dynamic JavaScript content, strips navigation/boilerplate tags (`<nav>`, `<header>`, `<footer>`, `<script>`, `<style>`, `<aside>`, `<noscript>`) using BeautifulSoup, and returns clean policy text across headings, paragraphs, lists, and tables (`h1`–`h6`, `p`, `li`, `th`, `td`).
+        - *Note:* ensure that you have Google Chrome downloaded on your machine.
     - **get_fulltext_from_file(filepath):** reads the full text of a privacy policy from a plaintext file.
     - **full_preprocess_text(fulltext):** given the full text of a policy as a string, return a tokenized array of the text with stopwords and punctuation removed.
     - **partial_preprocess_text(fulltext):** given the full text of a policy as a string, return a tokenized array of the text with punctuation removed.
@@ -65,7 +66,7 @@ Finally, our dashboard uses OpenAI's gpt-4o-mini model to summarize privacy poli
     - **Analyze a Policy Live:** Scrapes a privacy policy from a live URL (or accepts pasted raw text as a fallback for bot-protected sites), computes the five linguistic metrics benchmarked against the 30-policy dataset quartiles, plots the policy on an interactive Altair scatter chart, and generates a plain-English summary via `gpt-4o-mini`.
     - **30-Policy EDA Explorer:** Displays aggregate baseline medians/ranges across the 30 pre-analyzed policies, lets users inspect individual company metrics and summaries, and highlights the selected policy on both an interactive Altair scatter chart and a sortable metrics table.
 
-# Activating Dashboard:
+## Activating Dashboard:
 With your virtual environment activated and `.env` configured, launch the Streamlit dashboard locally by running:
 > streamlit run dashboard.py
 

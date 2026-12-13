@@ -11,6 +11,7 @@ load_dotenv()
 # Configure browser tab title and wide layout
 st.set_page_config(
     page_title="Privacy Policy Parser (P3)",
+    page_icon="🔍",
     layout="wide"
 )
 
@@ -56,14 +57,14 @@ def render_comparison_chart(baseline_df: pd.DataFrame, highlight_df: pd.DataFram
         .mark_circle(size=95, opacity=0.85)
         .encode(
             x=alt.X("Word Count:Q", title="Word Count"),
-            y=alt.Y("Entropy:Q", title="Scope of Information (Shannon Entropy)", scale=alt.Scale(zero=False)),
+            y=alt.Y("Entropy:Q", title="Information Density (Shannon Entropy)", scale=alt.Scale(zero=False)),
             color=readability_color,
             tooltip=[
                 alt.Tooltip("Company:N", title="Company"),
                 alt.Tooltip("Word Count:Q", format=","),
                 alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
                 alt.Tooltip("Readability:Q", title="Readability (0-100)"),
-                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+                alt.Tooltip("Entropy:Q", title="Info Density (Entropy)")
             ]
         )
     )
@@ -80,7 +81,7 @@ def render_comparison_chart(baseline_df: pd.DataFrame, highlight_df: pd.DataFram
                 alt.Tooltip("Word Count:Q", format=","),
                 alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
                 alt.Tooltip("Readability:Q", title="Readability (0-100)"),
-                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+                alt.Tooltip("Entropy:Q", title="Info Density (Entropy)")
             ]
         )
     )
@@ -117,13 +118,13 @@ if "live_source_label" not in st.session_state:
     st.session_state.live_source_label = ""
 
 # --- HEADER ---
-st.title("Privacy Policy Parser (P3)")
+st.title("Privacy Policy Parser (P3) 🔍")
 st.caption(
-    "CS 4501: Privacy in the Internet Age: Translating dense privacy policies into quantitative metrics and plain English facts."
+    "CS 4501 - Privacy in the Internet Age: Translating dense privacy policies into quantitative stats and plain English facts."
 )
 
 # --- TWO-TAB LAYOUT ---
-tab_live, tab_eda = st.tabs(["Analyze a Policy Live", "30-Policy EDA Explorer"])
+tab_live, tab_eda = st.tabs(["Analyze a Policy Live", "Policy Trend Explorer"])
 
 # ==============================================================================
 # TAB 1: LIVE POLICY SCRAPER & ANALYZER
@@ -159,7 +160,7 @@ with tab_live:
                             st.session_state.live_source_label = url_input.strip()
                             st.session_state.live_summary = ""  # Reset summary for new policy
                     except Exception as e:
-                        st.error(f"Scraping failed: {e}")
+                        st.error(f"Scraping failed, try pasting policy text instead: {e}")
     else:
         pasted_text = st.text_area(
             "Paste Full Privacy Policy Text:",
@@ -213,7 +214,7 @@ with tab_live:
             get_quartile_benchmark(entropy, eda_df["Entropy"], higher_is_better=False)
         )
 
-        st.subheader("Where This Policy Stands vs. 30 Baseline Companies")
+        st.subheader("Where This Policy Stands vs. 30 Baseline Policies")
         live_point_df = pd.DataFrame([{
             "Company": "Live Policy",
             "Word Count": wc,
@@ -223,7 +224,7 @@ with tab_live:
         }])
         render_comparison_chart(eda_df, live_point_df, "Live Policy (Analyzed)")
         st.caption(
-            "The bold, black-outlined dot shows your live policy plotted against the 30 baseline companies."
+            "The larger, bold dot shows your live policy plotted against the 30 baseline policies."
         )
 
         st.subheader("The Facts — Plain-English Summary")
@@ -268,7 +269,7 @@ with tab_eda:
         f"Range: {eda_df['Readability'].min()} – {eda_df['Readability'].max()}"
     )
     b4.metric(
-        "Median Scope (Entropy)",
+        "Median Info Density (Entropy)",
         f"{round(MEDIAN_ENTROPY, 2)}",
         f"Range: {eda_df['Entropy'].min()} – {eda_df['Entropy'].max()}"
     )
@@ -290,7 +291,7 @@ with tab_eda:
     m2.metric("Time to Read", f"{row['Time To Read']} mins")
     m3.metric("Readability", f"{row['Readability']} / 100")
     m4.metric("Stopword %", f"{round(row['Stopword Proportion'] * 100)}%")
-    m5.metric("Scope (Entropy)", f"{row['Entropy']}")
+    m5.metric("Info Density (Entropy)", f"{row['Entropy']}")
 
     st.markdown("**Generated Plain-English Summary:**")
     st.success(row["Summary"])
@@ -312,14 +313,14 @@ with tab_eda:
         .mark_circle(size=95, opacity=0.85)
         .encode(
             x=alt.X("Word Count:Q", title="Word Count"),
-            y=alt.Y("Entropy:Q", title="Scope of Information (Shannon Entropy)", scale=alt.Scale(zero=False)),
+            y=alt.Y("Entropy:Q", title="Information Density (Shannon Entropy)", scale=alt.Scale(zero=False)),
             color=readability_color,
             tooltip=[
                 alt.Tooltip("Company:N", title="Company"),
                 alt.Tooltip("Word Count:Q", format=","),
                 alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
                 alt.Tooltip("Readability:Q", title="Readability (0-100)"),
-                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+                alt.Tooltip("Entropy:Q", title="Info Density (Entropy)")
             ]
         )
     )
@@ -338,7 +339,7 @@ with tab_eda:
                 alt.Tooltip("Word Count:Q", format=","),
                 alt.Tooltip("Time To Read:Q", title="Read Time (mins)"),
                 alt.Tooltip("Readability:Q", title="Readability (0-100)"),
-                alt.Tooltip("Entropy:Q", title="Scope (Entropy)")
+                alt.Tooltip("Entropy:Q", title="Info Density (Entropy)")
             ]
         )
     )
@@ -358,7 +359,7 @@ with tab_eda:
     st.altair_chart(combined_chart, use_container_width=True)
 
     st.caption(
-        f"Highlighted dot shows {selected_label}. Strong positive correlation (r = 0.78) between Word Count and Scope of Information (Entropy)."
+        f"Highlighted dot shows {selected_label}. Strong positive correlation (r = 0.78) between Word Count and Information Density (Entropy)."
     )
 
     with st.expander("View Full 30-Policy Metrics Table", expanded=True):
